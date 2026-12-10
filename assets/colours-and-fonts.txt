@@ -1,0 +1,15 @@
+Eletsa Software: Good advice. Better technology.
+
+Colours
+Espresso  #34231A   text and dark surfaces
+Sand      #EADFCB   brand background
+Paper     #F8F4EC   documents and screens
+Honey     #E3A93C   buttons, pixel on dark
+Ochre     #9C6B14   pixel on light
+Bronze    #82560C   accent text on light
+Olive     #46603F   done and confirmed
+
+Fonts (all free on Google Fonts)
+Fraunces, softest setting: headlines
+Figtree: body text
+Geist Mono: prices, labels, data

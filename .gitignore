@@ -1,0 +1,6 @@
+# Files Git should never put in the (public) GitHub repository.
+#
+# reference/ holds the source rate card, the adverts and the privacy
+# notice PDF, which shows the owner's street address. The website does
+# not need any of it, so it stays on this computer only.
+reference/
