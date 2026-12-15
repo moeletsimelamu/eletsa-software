@@ -18,8 +18,10 @@
 
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Only the mobile menu button. The site works fully without it. -->
+  <!-- The mobile menu button. The site works fully without it. -->
   <script src="js/site.js"></script>
+  <!-- The enquiry form (and the WhatsApp button, once there is a number) -->
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
 
@@ -483,6 +485,74 @@
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">What are you <em>building?</em></h2>
         <p class="lead">Starting, growing or changing something, tell me about it. <i lang="st">Ho eletsa</i> means to advise in Sesotho, and that is where every project begins.</p>
+
+        <!-- Enquiry form. It is sent by js/contact.js to Web3Forms, which
+             emails it on. The form stays hidden until the Web3Forms access
+             key is filled in at the top of js/contact.js, so visitors only
+             ever see a form that works. Without JavaScript it stays hidden
+             and the note below shows instead. -->
+        <form class="enquiry-form" id="enquiry-form" novalidate hidden aria-labelledby="enquiry-title">
+          <h3 id="enquiry-title">Send me an enquiry</h3>
+
+          <!-- Filled in by js/contact.js. Do not type the key here. -->
+          <input type="hidden" name="access_key" value="">
+          <input type="hidden" name="subject" value="New enquiry from the Eletsa Software website">
+          <input type="hidden" name="from_name" value="Eletsa Software website">
+          <!-- Spam trap, exactly as the Web3Forms docs show it. People never
+               see it; automated spam that ticks it is rejected. -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+          <div class="field">
+            <label for="enquiry-name">Name</label>
+            <input id="enquiry-name" name="name" type="text" autocomplete="name" required aria-describedby="enquiry-name-error">
+            <p class="field-error" id="enquiry-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="enquiry-email">Email</label>
+            <input id="enquiry-email" name="email" type="email" autocomplete="email" required aria-describedby="enquiry-email-error">
+            <p class="field-error" id="enquiry-email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="enquiry-need">What do you need? <span class="optional">(optional)</span></label>
+            <select id="enquiry-need" name="need" autocomplete="off">
+              <option value="">Choose one</option>
+              <option>Website</option>
+              <option>Custom software or tool</option>
+              <option>Care for an existing site</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="enquiry-message">Message</label>
+            <textarea id="enquiry-message" name="message" rows="6" required aria-describedby="enquiry-message-error"></textarea>
+            <p class="field-error" id="enquiry-message-error"></p>
+          </div>
+
+          <div class="form-actions">
+            <button class="button" type="submit">Send enquiry</button>
+          </div>
+
+          <!-- Screen readers announce whatever appears in here -->
+          <div class="form-status" id="enquiry-status" role="status" aria-live="polite"></div>
+
+          <p class="form-privacy">I use these details only to reply to your enquiry. See the <a href="privacy.html">privacy notice</a>.</p>
+        </form>
+
+        <!-- The messages the form shows after sending. Kept here, not in the
+             script, so the contact details stay in the HTML pages. -->
+        <template id="enquiry-sent">
+          <p>Thank you. Your enquiry has been sent.</p>
+        </template>
+        <template id="enquiry-failed">
+          <p>Sorry, your enquiry could not be sent. Please email me at <a href="mailto:eletsasoftware@gmail.com">eletsasoftware@gmail.com</a> or message me on Instagram at <a href="https://www.instagram.com/eletsasoftware/">@eletsasoftware</a>.</p>
+        </template>
+
+        <noscript>
+          <p class="contact-note">You can email me at <a href="mailto:eletsasoftware@gmail.com">eletsasoftware@gmail.com</a> or message me on Instagram at <a href="https://www.instagram.com/eletsasoftware/">@eletsasoftware</a>.</p>
+        </noscript>
 
         <ul class="contact-links">
           <li>

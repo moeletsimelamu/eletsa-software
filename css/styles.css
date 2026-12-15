@@ -89,6 +89,7 @@
   --taupe:       #6E5F52;  /* secondary text on paper or tint */
   --tint:        #EFE7D8;
   --soft-on-dark:#CDBDA5;  /* secondary text on espresso */
+  --error-on-dark:#F4B9A0; /* form error messages on espresso */
 
   /* Fonts */
   --font-head: "Fraunces", Georgia, "Times New Roman", serif;
@@ -1283,6 +1284,117 @@ a {
 .contact-note {
   margin-top: var(--space-5);
   font-size: 0.9375rem;
+}
+
+/* Enquiry form ------------------------------------------------------- */
+
+.enquiry-form {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+  margin-top: var(--space-6);
+}
+
+/* The form is hidden until the access key is filled in (js/contact.js) */
+.enquiry-form[hidden] {
+  display: none;
+}
+
+.enquiry-form h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--paper);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-weight: 650;
+  color: var(--paper);
+}
+
+.field .optional {
+  font-weight: 400;
+  color: var(--soft-on-dark);
+}
+
+/* Text boxes and the dropdown. The text is 16px so phones do not zoom
+   in when you tap a field. */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;            /* 44px */
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error-on-dark);
+}
+
+/* The message under a field that needs fixing. Empty until then. */
+.field-error {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--error-on-dark);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.button:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+/* The thank-you or error message under the button */
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  padding: var(--space-4) var(--space-5);
+  border-left: 4px solid var(--honey);
+  border-radius: var(--radius-sm);
+  background: rgba(248, 244, 236, 0.08);
+  color: var(--paper);
+}
+
+.form-status-error {
+  border-left-color: var(--error-on-dark);
+}
+
+.form-status p {
+  margin: 0;
+}
+
+.form-status a,
+.form-privacy a {
+  color: var(--paper);
+  text-underline-offset: 0.2em;
+}
+
+.form-privacy {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--soft-on-dark);
 }
 
 @media (min-width: 48rem) {
