@@ -1,16 +1,25 @@
 /* =====================================================================
-   Eletsa Software: the enquiry form in the contact section.
+   Eletsa Software: the enquiry form and the WhatsApp button in the
+   contact section.
 
    ---------------------------------------------------------------------
-   THE SETTING YOU EDIT
+   THE TWO SETTINGS YOU EDIT
    ---------------------------------------------------------------------
    WEB3FORMS_ACCESS_KEY: your access key from web3forms.com, between the
    quotes. While it still says PASTE_WEB3FORMS_ACCESS_KEY_HERE, the form
    stays hidden and visitors see the email and Instagram options only.
    The key is not a secret: Web3Forms designs it to sit in public pages.
+
+   WHATSAPP_NUMBER: the business WhatsApp number, between the quotes.
+   While it is empty, no WhatsApp button shows anywhere.
    ===================================================================== */
 
 var WEB3FORMS_ACCESS_KEY = "PASTE_WEB3FORMS_ACCESS_KEY_HERE";
+
+// Digits only, in international format: country code first, with no
+// plus sign, no spaces and no leading zero. Leave it empty ("") until
+// the number is live.
+var WHATSAPP_NUMBER = "";
 
 
 /* ---------------------------------------------------------------------
@@ -30,8 +39,41 @@ var WEB3FORMS_ACCESS_KEY = "PASTE_WEB3FORMS_ACCESS_KEY_HERE";
 
 var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 var KEY_PLACEHOLDER = "PASTE_WEB3FORMS_ACCESS_KEY_HERE";
+var WHATSAPP_MESSAGE = "Hi Moeletsi, I'd like to talk about a project.";
 
+setUpWhatsApp();
 setUpEnquiryForm();
+
+
+/* WhatsApp: adds a "Message me on WhatsApp" button as the first contact
+   option, but only when WHATSAPP_NUMBER holds a number in the right
+   format. Otherwise it adds nothing, so there is never a broken link. */
+function setUpWhatsApp() {
+  var list = document.querySelector(".contact-links");
+  var number = WHATSAPP_NUMBER.trim();
+
+  // 8 to 15 digits, not starting with 0 (the international format)
+  if (!list || !/^[1-9][0-9]{7,14}$/.test(number)) {
+    return;
+  }
+
+  var item = document.createElement("li");
+  var label = document.createElement("span");
+  var link = document.createElement("a");
+
+  label.className = "contact-label";
+  label.textContent = "WhatsApp";
+
+  link.className = "button";
+  link.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Message me on WhatsApp";
+
+  item.appendChild(label);
+  item.appendChild(link);
+  list.insertBefore(item, list.firstElementChild);
+}
 
 function setUpEnquiryForm() {
   var form = document.getElementById("enquiry-form");
