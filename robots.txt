@@ -1,0 +1,5 @@
+# Search engines may read every page on eletsasoftware.co.za.
+User-agent: *
+Allow: /
+
+Sitemap: https://eletsasoftware.co.za/sitemap.xml

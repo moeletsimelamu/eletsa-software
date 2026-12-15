@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages search engines should list. Update lastmod (year-month-day)
+     when a page changes, and add any new page here. 404.html is left out
+     on purpose. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://eletsasoftware.co.za/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://eletsasoftware.co.za/privacy.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+</urlset>

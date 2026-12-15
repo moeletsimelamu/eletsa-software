@@ -21,6 +21,9 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 | `reference/` | The rate card and privacy notice. The rate card is the only source for prices. Do not edit these from the website side. |
 | `scripts/check-prices.mjs` | A safety check you run before publishing (see below). |
 | `scripts/swap-contact.mjs` | Changes the email or Instagram handle on every page in one go. |
+| `robots.txt` | Tells search engines they may read every page, and where the sitemap is. |
+| `sitemap.xml` | The list of pages for search engines. Update the `lastmod` dates when a page changes, and add any new page. |
+| `CNAME` | Holds `eletsasoftware.co.za`, so GitHub Pages serves the site on your domain. Do not rename or delete it. |
 | `.gitignore` | Tells Git to keep `reference/` out of your public GitHub repository (see "Putting the site online"). Windows may hide files that start with a dot. |
 
 ---
@@ -181,7 +184,7 @@ To connect it:
 
 1. In the repository's **Settings → Pages**, enter `eletsasoftware.co.za` under "Custom domain". GitHub shows the DNS records to add at your registrar, and turns on HTTPS once they work.
 2. When the business email on the domain exists, run swap-contact to change the Gmail address on every page, and replace the rate card PDF.
-3. Add robots.txt and sitemap.xml (see the checklist).
+3. robots.txt and sitemap.xml are in the root of the folder. Keep the sitemap's dates up to date when a page changes.
 
 One small thing about `404.html`: it links to the styles with short "relative" paths so that it also works when you double-click it. If someone mistypes an address that is several folders deep (like `/a/b/c`), the 404 page may show without its styling. It still works and still links home. You can change this once you know your final address.
 
@@ -195,9 +198,11 @@ One small thing about `404.html`: it links to the styles with short "relative" p
 - [ ] Paste your Web3Forms access key into `js/contact.js` (line 17), publish, and send yourself a test enquiry from the live site.
 - [ ] Connect `eletsasoftware.co.za` in GitHub Pages. Then share the link in a WhatsApp chat to yourself and check the preview shows the logo picture.
   - *Open Graph tags* (already added) control the title, text and picture shown when someone shares your link on WhatsApp, Facebook or LinkedIn.
-- [ ] When the domain and business email exist: run swap-contact for the email, then add robots.txt and sitemap.xml.
+- [ ] When the business email on the domain exists: run swap-contact for the email.
+- [x] robots.txt and sitemap.xml added (14–15 December 2026).
   - *robots.txt* is a small file that tells search engines what they may read.
-  - *sitemap.xml* is a list of your pages for search engines. It needs your full address.
+  - *sitemap.xml* is a list of your pages for search engines.
+- [ ] Optional: add the site to Google Search Console and submit `https://eletsasoftware.co.za/sitemap.xml` there.
 - [ ] When the business WhatsApp number is live: put it in `js/contact.js` (line 22), then check the button opens WhatsApp with the right number.
 - [ ] Check that the Instagram link opens the right profile.
 - [ ] Click "Download the rate card (PDF)" and check the PDF matches the prices and contact details on the site.
