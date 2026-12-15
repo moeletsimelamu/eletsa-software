@@ -14,7 +14,7 @@
    While it is empty, no WhatsApp button shows anywhere.
    ===================================================================== */
 
-var WEB3FORMS_ACCESS_KEY = "PASTE_WEB3FORMS_ACCESS_KEY_HERE";
+var WEB3FORMS_ACCESS_KEY = "22a0816b-37c2-4040-82f4-af13199b8541";
 
 // Digits only, in international format: country code first, with no
 // plus sign, no spaces and no leading zero. Leave it empty ("") until
