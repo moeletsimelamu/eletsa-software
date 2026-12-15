@@ -9,12 +9,14 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 | File or folder | What it is |
 | --- | --- |
 | `index.html` | The home page: packages, software, care, add-ons, how a project runs, about and contact. |
-| `privacy.html` | Your privacy notice, copied word for word from `reference/privacy-notice.md`. |
+| `privacy.html` | Your privacy notice. It started as `reference/privacy-notice.md`; version 2 is in the first person and adds a section about the enquiry form. |
 | `404.html` | The "page not found" page that hosts show when someone types a wrong address. |
 | `css/styles.css` | All the styling. Colours, fonts and spacing are at the top, then one labelled block per section. |
-| `js/site.js` | The only JavaScript: the "Menu" button on phones. The site works without it. |
+| `js/site.js` | The "Menu" button on phones. The site works without it. |
+| `js/contact.js` | The enquiry form and the WhatsApp button. **Your Web3Forms key and WhatsApp number go at the top of this file** (see "The enquiry form and WhatsApp"). |
 | `assets/fonts/` | Fraunces, Figtree and Geist Mono, with their licences. They are free to use (SIL Open Font License). Keep the licence files with the fonts. |
 | `assets/logo/` | Your logo files. Do not edit these. |
+| `assets/og-image.png` | The picture shown when someone shares a link to the site (1200 × 630 pixels, your logo on espresso). |
 | `assets/eletsa-software-rate-card.pdf` | A copy of `reference/rate-card.pdf` that visitors download from the Websites section. See "The rate card PDF" below. |
 | `reference/` | The rate card and privacy notice. The rate card is the only source for prices. Do not edit these from the website side. |
 | `scripts/check-prices.mjs` | A safety check you run before publishing (see below). |
@@ -27,7 +29,7 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 
 Double-click `index.html`. It opens in your browser. Click around, and make the window narrow to see how it looks on a phone.
 
-Everything works from your own computer, because the site never loads anything from the internet.
+Everything works from your own computer, because the site loads nothing from other websites. The one exception is the enquiry form: when someone sends it, it goes to Web3Forms, which emails it to you.
 
 ---
 
@@ -47,11 +49,12 @@ A **terminal** is the window where you type commands (on Windows: PowerShell). O
 node scripts/check-prices.mjs
 ```
 
-It reads the rate card and the three pages. It **fails** if:
+It reads the rate card, the three pages and the two scripts. It **fails** if:
 
 - a page shows a rand amount that is not on the rate card,
 - a page contains a word that must never appear ("2,250", "VAT", "testimonial", "guarantee", "years of experience", "trusted by", "award"),
-- a page links to any web address except your Instagram profile.
+- a page links to any web address except your Instagram profile and your own domain, `eletsasoftware.co.za` (used in the share-preview tags),
+- a script contains any web address except Web3Forms (where the form is sent) and `wa.me` (WhatsApp).
 
 It **warns** if a rate card price is missing from the site. At the end it prints `PASSED` or `FAILED` with the file and line number of each problem. Run it every time you change a page.
 
@@ -75,7 +78,24 @@ node scripts/swap-contact.mjs @eletsasoftware @newhandle
 
 Always type the whole thing. Never use just `eletsasoftware`, because that is also part of the email address. Afterwards, run the check and look at the pages.
 
+The form's "could not be sent" message is in `index.html` too, so the script updates it with everything else.
+
 **The script does not touch the rate card PDF.** It only edits the three HTML pages. The downloadable PDF still shows the old email or handle until you replace it (see the next section).
+
+---
+
+## The enquiry form and WhatsApp
+
+Both are switched off until you fill in their settings at the top of `js/contact.js`. Open it in a text editor:
+
+- **Line 17, `WEB3FORMS_ACCESS_KEY`:** replace `PASTE_WEB3FORMS_ACCESS_KEY_HERE` with your access key, keeping the quotes. You get the key free at web3forms.com by entering the email address the enquiries should go to. The key is not a secret: Web3Forms designs it to sit in public web pages. While the placeholder is there, the form stays hidden and visitors see your email and Instagram instead.
+- **Line 22, `WHATSAPP_NUMBER`:** put the business WhatsApp number between the quotes when it is live. Digits only, in international format: the country code first (27 for South Africa), then the number without its first 0, with no plus sign and no spaces. While it is empty, no WhatsApp button shows. When it is set, a "Message me on WhatsApp" button appears first in the contact options and opens WhatsApp with the message "Hi Moeletsi, I'd like to talk about a project."
+
+After you add the key, publish the site, then send yourself one test enquiry from the live site and check it arrives. Check your spam folder the first time.
+
+How the form behaves: visitors must fill in their name, email and message (the "What do you need?" choice is optional). If something is missing, a message appears under that field. The page does not reload when they send. They see a thank-you message, or, if sending fails, a message with your email and Instagram so they can reach you another way. The privacy notice (section 11) tells them Web3Forms handles the form.
+
+**Spam:** the form includes the hidden "botcheck" box that Web3Forms describes. Web3Forms now calls that method outdated and recommends a captcha instead. If spam becomes a problem, that is the next step.
 
 ---
 
@@ -104,6 +124,8 @@ When all three founding client places are taken:
 
 You can leave the `.offer` styles in `css/styles.css`. They do nothing when the block is gone.
 
+**The "Launch price · first three clients" tag** next to Eletsa Personal's R1,950 is separate. When it no longer applies, search `index.html` for `Launch price` and delete the whole `<span class="price-tag">…</span>` and the comment above it, keeping `R1,950 <small>once-off</small>`. Run the check afterwards.
+
 ---
 
 ## How to change a price
@@ -125,7 +147,7 @@ Write prices the way the rate card does: `R3,500`, `from R17,500`.
 
 - **Host (hosting):** a company whose computers keep your files and show them to anyone who visits your address.
 - **Static host:** a host for plain files like these. Ideal for this site, often free.
-- **Domain:** your own address, such as `eletsa.co.za`. You rent it yearly from a **registrar** (a company that sells domains).
+- **Domain:** your own address, such as `eletsasoftware.co.za`. You rent it yearly from a **registrar** (a company that sells domains).
 - **DNS:** the internet's address book. It tells browsers which host's computers your domain points to. When you buy a domain, you add a few DNS records that the host gives you.
 - **SSL / HTTPS:** the padlock in the browser. It encrypts the connection. GitHub Pages sets it up for you at no cost.
 - **Deploy:** copying your files to the host so the new version goes live.
@@ -149,13 +171,17 @@ In outline:
 - `scripts/` and `README.md` contain nothing private and can go in. The site does not need them, though.
 - The site itself needs `index.html`, `privacy.html`, `404.html`, `css/`, `js/` and `assets/`.
 
-### Your own domain, later
+### Your own domain: eletsasoftware.co.za
 
-You are considering `eletsa.co.za`, or `eletsasoftware.co.za` if that is taken. **Nothing on the site mentions a domain yet, and nothing should until you have bought one and confirmed it.** When you have:
+The site is live at `https://moeletsimelamu.github.io/eletsa-software/` until you connect `eletsasoftware.co.za`. Every link inside the site is relative, so it works at both addresses without changes.
 
-1. In the repository's **Settings → Pages**, enter the domain under "Custom domain". GitHub shows the DNS records to add at your registrar, and turns on HTTPS once they work.
-2. Set up the business email on the new domain, then run swap-contact to change the Gmail address on every page, and replace the rate card PDF.
-3. Do the domain items on the checklist below (Open Graph tags, robots.txt, sitemap.xml).
+The share-preview tags and the "canonical" links at the top of `index.html` and `privacy.html` already use `https://eletsasoftware.co.za/`. A *canonical link* tells search engines which address is the main one. They start working once the domain is connected. Until then, search engines are pointed at an address that does not open yet, so connect the domain soon.
+
+To connect it:
+
+1. In the repository's **Settings → Pages**, enter `eletsasoftware.co.za` under "Custom domain". GitHub shows the DNS records to add at your registrar, and turns on HTTPS once they work.
+2. When the business email on the domain exists, run swap-contact to change the Gmail address on every page, and replace the rate card PDF.
+3. Add robots.txt and sitemap.xml (see the checklist).
 
 One small thing about `404.html`: it links to the styles with short "relative" paths so that it also works when you double-click it. If someone mistypes an address that is several folders deep (like `/a/b/c`), the 404 page may show without its styling. It still works and still links home. You can change this once you know your final address.
 
@@ -166,11 +192,13 @@ One small thing about `404.html`: it links to the styles with short "relative" p
 - [ ] Read the privacy page and ask for anything unclear to be explained. Do not publish it until you understand it.
 - [ ] Make sure `reference/` is not in your GitHub repository (your street address is in the privacy notice PDF there).
 - [ ] Register as Information Officer with the Information Regulator and prepare a PAIA manual. The website cannot do this for you.
-- [ ] When the domain and business email exist: run swap-contact for the email, then add Open Graph tags, robots.txt and sitemap.xml.
-  - *Open Graph tags* control the title, text and picture shown when someone shares your link on WhatsApp, Facebook or LinkedIn. They need your full web address, which is why they are not there yet.
+- [ ] Paste your Web3Forms access key into `js/contact.js` (line 17), publish, and send yourself a test enquiry from the live site.
+- [ ] Connect `eletsasoftware.co.za` in GitHub Pages. Then share the link in a WhatsApp chat to yourself and check the preview shows the logo picture.
+  - *Open Graph tags* (already added) control the title, text and picture shown when someone shares your link on WhatsApp, Facebook or LinkedIn.
+- [ ] When the domain and business email exist: run swap-contact for the email, then add robots.txt and sitemap.xml.
   - *robots.txt* is a small file that tells search engines what they may read.
-  - *sitemap.xml* is a list of your pages for search engines. It also needs your full address.
-- [ ] When the business WhatsApp number exists: uncomment the WhatsApp block and run the check. (It is in `index.html`, in the contact section. The comment explains the four steps, including adding the wa.me link to `ALLOWED_LINKS` in `scripts/check-prices.mjs`, otherwise the check will fail on it.)
+  - *sitemap.xml* is a list of your pages for search engines. It needs your full address.
+- [ ] When the business WhatsApp number is live: put it in `js/contact.js` (line 22), then check the button opens WhatsApp with the right number.
 - [ ] Check that the Instagram link opens the right profile.
 - [ ] Click "Download the rate card (PDF)" and check the PDF matches the prices and contact details on the site.
 - [ ] Look at the site on a real phone.
@@ -180,21 +208,25 @@ One small thing about `404.html`: it links to the styles with short "relative" p
 
 ---
 
-## Owner decisions (9 December 2026)
+## Owner decisions
 
-Your answers to the earlier questions, kept here so nobody has to ask again.
+Your answers to the earlier questions, kept here so nobody has to ask again. From 9 December 2026, updated 14 December 2026.
 
 1. **Street address:** not on the website. The privacy page shows "South Africa". The PDF notice you give clients still shows your address.
 2. **Names:** both are fine. The privacy notice uses your full legal name; the About section uses Moeletsi Melamu.
 3. **Information Regulator's phone number:** stays in section 9 of the privacy notice.
 4. **Photo and bio:** not yet. The comment in the About section stays; you will add a photo and two sentences later.
 5. **Founding client offer:** stays as it is until all three places are taken, then you remove it (see "Removing the founding client offer").
-6. **Domain:** not bought yet. You are considering `eletsa.co.za`, or `eletsasoftware.co.za` if that is taken. No domain goes on the site until you confirm it.
-7. **WhatsApp:** no business number yet. The block stays commented out.
+6. **Domain:** `eletsasoftware.co.za`. It is used in the share-preview tags and canonical links, and will be connected to GitHub Pages.
+7. **WhatsApp:** no business number yet. `WHATSAPP_NUMBER` in `js/contact.js` stays empty, so no button shows.
 8. **Reply times:** the contact section promises none for now.
 9. **Host:** GitHub Pages.
 10. **Rate card PDF:** available to download from the Websites section (see "The rate card PDF").
 11. **Testimonials, ratings and reviews:** no section for them. You will ask for one when you have real ones, given with the client's permission.
+12. **Enquiry form:** yes, through Web3Forms (free plan), with the privacy notice explaining it. No other outside service.
+13. **Voice:** the site speaks in the first person ("I", "me", "my"), because you run Eletsa Software on your own. The rate card PDF still says "we"; update it when you next revise it.
+14. **Eletsa Personal:** R1,950 with the tag "Launch price · first three clients".
+15. **Privacy notice:** version 2, 14 December 2026.
 
 ## Questions for the owner
 
