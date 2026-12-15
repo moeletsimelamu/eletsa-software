@@ -14,8 +14,13 @@
 //      years of experience / trusted by / award. Plurals such as
 //      "testimonials" and "awards" count too.
 //   3. LINKS. The check FAILS on any http:// or https:// address other
-//      than the Instagram profile link. The site must never load or link
-//      to anything else on the internet without you deciding so.
+//      than the Instagram profile link and the studio's own domain
+//      (eletsasoftware.co.za, used in the share-preview tags). The site
+//      must never load or link to anything else on the internet without
+//      you deciding so.
+//   4. SCRIPT LINKS. The scripts in js/ may only contain the Web3Forms
+//      address (where the enquiry form is sent) and the WhatsApp
+//      address (wa.me). Any other web address FAILS.
 //
 // It reads everything in each page, including HTML comments, so a
 // forbidden word cannot hide in a comment either.
@@ -33,6 +38,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const RATE_CARD = "reference/rate-card.md";
 const PAGES = ["index.html", "privacy.html", "404.html"];
+const SCRIPTS = ["js/site.js", "js/contact.js"];
 
 // Words and numbers that must never appear on the site.
 const BANNED = [
@@ -48,12 +54,21 @@ const BANNED = [
 // The only web addresses allowed on the site.
 // The Instagram profile link is allowed for any handle, so the check
 // keeps working after you change the handle with swap-contact.mjs.
+// The studio's own domain is allowed too: the share-preview tags and the
+// canonical links in the page heads use it.
 const ALLOWED_LINK_PATTERNS = [
   /^https:\/\/www\.instagram\.com\/[A-Za-z0-9._]+\/?$/,
+  /^https:\/\/eletsasoftware\.co\.za\/[A-Za-z0-9._\/-]*$/,
 ];
-// When the business WhatsApp number exists, add its wa.me link here,
-// for example: "https://wa.me/27000000000" (use the real number).
+// Any other single address you decide to allow on the pages, written
+// out in full, for example "https://example.co.za/page".
 const ALLOWED_LINKS = [];
+
+// The only web addresses allowed in the scripts in js/.
+const ALLOWED_SCRIPT_LINKS = [
+  "https://api.web3forms.com/submit", // where the enquiry form is sent
+  "https://wa.me/",                   // the WhatsApp button
+];
 
 // A rand amount: the letter R straight after a space or symbol, then a
 // number such as 350, 3,500 or 25,000.
@@ -119,6 +134,16 @@ for (const page of PAGES) {
   }
 }
 
+// 4. Links in the scripts
+for (const script of SCRIPTS) {
+  const code = read(script);
+  for (const match of code.matchAll(LINK)) {
+    if (!ALLOWED_SCRIPT_LINKS.includes(match[0])) {
+      failures.push(`${script} line ${lineOf(code, match.index)}: link to ${match[0]} is not allowed.`);
+    }
+  }
+}
+
 // Rate card amounts that the site does not show
 for (const amount of rateCardAmounts) {
   if (!amountsOnSite.has(amount)) {
@@ -135,6 +160,7 @@ if (instagramLinks.size > 1) {
 console.log("Eletsa website check");
 console.log(`Rate card amounts: ${[...rateCardAmounts].join(", ")}`);
 console.log(`Pages checked: ${PAGES.join(", ")}`);
+console.log(`Scripts checked for links: ${SCRIPTS.join(", ")}`);
 console.log("");
 
 for (const warning of warnings) {
