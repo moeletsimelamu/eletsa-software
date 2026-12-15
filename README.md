@@ -16,7 +16,8 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 | `js/contact.js` | The enquiry form and the WhatsApp button. **Your Web3Forms key and WhatsApp number go at the top of this file** (see "The enquiry form and WhatsApp"). |
 | `assets/fonts/` | Fraunces, Figtree and Geist Mono, with their licences. They are free to use (SIL Open Font License). Keep the licence files with the fonts. |
 | `assets/logo/` | Your logo files. Do not edit these. |
-| `assets/og-image.png` | The picture shown when someone shares a link to the site (1200 × 630 pixels, your logo on espresso). |
+| `assets/og-image-v2.png` | The picture shown when someone shares a link to the site (1200 × 630 pixels, your logo on espresso, sized to fit WhatsApp's square crop). |
+| `assets/og-image.png` | The first share picture. No page uses it any more; it is kept so old shared links still find it. |
 | `assets/eletsa-software-rate-card.pdf` | A copy of `reference/rate-card.pdf` that visitors download from the Websites section. See "The rate card PDF" below. |
 | `reference/` | The rate card and privacy notice. The rate card is the only source for prices. Do not edit these from the website side. |
 | `scripts/check-prices.mjs` | A safety check you run before publishing (see below). |
