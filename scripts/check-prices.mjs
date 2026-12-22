@@ -62,7 +62,11 @@ const ALLOWED_LINK_PATTERNS = [
 ];
 // Any other single address you decide to allow on the pages, written
 // out in full, for example "https://example.co.za/page".
-const ALLOWED_LINKS = [];
+const ALLOWED_LINKS = [
+  // Not a link anyone visits: the structured data block in index.html
+  // names schema.org as the vocabulary it uses. Nothing is loaded from it.
+  "https://schema.org",
+];
 
 // The only web addresses allowed in the scripts in js/.
 const ALLOWED_SCRIPT_LINKS = [
