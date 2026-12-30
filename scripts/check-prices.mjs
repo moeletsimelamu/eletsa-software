@@ -38,7 +38,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const RATE_CARD = "reference/rate-card.md";
 const PAGES = ["index.html", "privacy.html", "404.html"];
-const SCRIPTS = ["js/site.js", "js/contact.js"];
+const SCRIPTS = ["js/site.js", "js/contact.js", "js/motion.js", "js/work.js", "js/work-gallery.js"];
 
 // Words and numbers that must never appear on the site.
 const BANNED = [
@@ -72,6 +72,9 @@ const ALLOWED_LINKS = [
 const ALLOWED_SCRIPT_LINKS = [
   "https://api.web3forms.com/submit", // where the enquiry form is sent
   "https://wa.me/",                   // the WhatsApp button
+  "https://example.co.za/",           // the example in js/work.js
+  // Add the live address of a finished project here when you add it to
+  // the list in js/work.js.
 ];
 
 // A rand amount: the letter R straight after a space or symbol, then a

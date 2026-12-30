@@ -150,6 +150,11 @@
     if (!links.length) {
       return;
     }
+    // js/work-gallery.js adds a "Work" link when there is work to show
+    window.addEventListener("eletsa:menu", function () {
+      findLinks();
+      move();
+    });
 
     var line = document.createElement("span");
     line.className = "nav-line";
