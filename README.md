@@ -8,11 +8,15 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 
 | File or folder | What it is |
 | --- | --- |
-| `index.html` | The home page: packages, software, care, add-ons, how a project runs, about and contact. |
+| `index.html` | The home page: packages, software, care, add-ons, how a project runs, questions, about and contact. |
 | `privacy.html` | Your privacy notice. It started as `reference/privacy-notice.md`; version 2 is in the first person and adds a section about the enquiry form. |
 | `404.html` | The "page not found" page that hosts show when someone types a wrong address. |
 | `css/styles.css` | All the styling. Colours, fonts and spacing are at the top, then one labelled block per section. |
-| `js/site.js` | The "Menu" button on phones. The site works without it. |
+| `css/work.css` | Styles for the Work section. Only fetched when there is work to show. |
+| `js/site.js` | The phone menu, the sections that open and close, the package row on phones, the "Message me" bar, and the buttons that fill in the form. The site works without it. |
+| `js/motion.js` | The movement: the hero blocks, text fading in, the timeline, the ring around the mouse. Delete its `<script>` line on the three pages and everything simply stands still. |
+| `js/work.js` | The list of finished work. Empty for now, so nothing shows (see "Adding finished work"). |
+| `js/work-gallery.js` | Draws the Work section and its large view. You should not need to open it. |
 | `js/contact.js` | The enquiry form and the WhatsApp button. **Your Web3Forms key and WhatsApp number go at the top of this file** (see "The enquiry form and WhatsApp"). |
 | `assets/fonts/` | Fraunces, Figtree and Geist Mono, with their licences. They are free to use (SIL Open Font License). Keep the licence files with the fonts. |
 | `assets/logo/` | Your logo files. Do not edit these. |
@@ -53,12 +57,12 @@ A **terminal** is the window where you type commands (on Windows: PowerShell). O
 node scripts/check-prices.mjs
 ```
 
-It reads the rate card, the three pages and the two scripts. It **fails** if:
+It reads the rate card, the three pages and the scripts in `js/`. It **fails** if:
 
 - a page shows a rand amount that is not on the rate card,
 - a page contains a word that must never appear ("2,250", "VAT", "testimonial", "guarantee", "years of experience", "trusted by", "award"),
 - a page links to any web address except your Instagram profile and your own domain, `eletsasoftware.co.za` (used in the share-preview tags),
-- a script contains any web address except Web3Forms (where the form is sent) and `wa.me` (WhatsApp).
+- a script contains any web address except Web3Forms (where the form is sent), `wa.me` (WhatsApp) and the addresses you add to `ALLOWED_SCRIPT_LINKS` for finished work.
 
 It **warns** if a rate card price is missing from the site. At the end it prints `PASSED` or `FAILED` with the file and line number of each problem. Run it every time you change a page.
 
@@ -99,7 +103,23 @@ After you add the key, publish the site, then send yourself one test enquiry fro
 
 How the form behaves: visitors must fill in their name, email and message (the "What do you need?" choice is optional). If something is missing, a message appears under that field. The page does not reload when they send. They see a thank-you message, or, if sending fails, a message with your email and Instagram so they can reach you another way. The privacy notice (section 11) tells them Web3Forms handles the form.
 
+**Buttons that fill in the form:** every "Start with…" and "Ask about…" button goes to the form, picks the right choice under "What do you need?" and writes a first line in the message, which the visitor can change. The words come from the button itself in `index.html`: `data-need` is the choice (it must match one of the form's options exactly) and `data-line` is the first line. You can also share an address such as `https://eletsasoftware.co.za/?topic=business#contact`, which does the same.
+
 **Spam:** the form includes the hidden "botcheck" box that Web3Forms describes. Web3Forms now calls that method outdated and recommends a captcha instead. If spam becomes a problem, that is the next step.
+
+---
+
+## Adding finished work
+
+The site has a Work section that stays completely hidden until you add the first project: no heading, no menu link, no gap. For each project you need:
+
+- a title and one line that says what it is,
+- a label, exactly `Built for a client` or `My own demonstration project`. An entry with any other label does not show, so visitors always know which it is,
+- a picture (about 1600 × 1000 pixels for a laptop view, or about 800 × 1700 for a phone view) and one sentence describing it for people who cannot see it,
+- if you like: a silent screen recording (.mp4, 5 to 15 seconds, under about 3 MB) and the address of the live site,
+- for client work, the client's written permission.
+
+Put the files in `assets/work/` and follow the steps at the top of `js/work.js`. The section appears between "Custom software" and "Website care", with a "Work" link in the menu. People who have asked their device for less movement see the picture instead of the video.
 
 ---
 
@@ -137,7 +157,7 @@ You can leave the `.offer` styles in `css/styles.css`. They do nothing when the 
 Always in this order:
 
 1. **The rate card first.** Change `reference/rate-card.pdf` (your original) and `reference/rate-card.md` (the text copy the check reads). The website must never be ahead of the rate card.
-2. **Then the site.** Open `index.html` in a text editor (Notepad works; the free Visual Studio Code is nicer). Use Find (Ctrl+F) to find the old price, for example `R3,500`, and change it. Some prices appear in more than one place.
+2. **Then the site.** Open `index.html` in a text editor (Notepad works; the free Visual Studio Code is nicer). Use Find (Ctrl+F) to find the old price, for example `R3,500`, and change it. Some prices appear in more than one place: the package prices, times, revision rounds, payment terms and care prices are repeated in the questions section (search for `Before you`), and those answers must be changed too.
 3. **Then the downloadable PDF.** Replace `assets/eletsa-software-rate-card.pdf` with the new rate card (see "The rate card PDF" above).
 4. **Then run the check.** `node scripts/check-prices.mjs` must say `PASSED`. If you missed a copy of the old price, the check will tell you where it is.
 
@@ -187,7 +207,7 @@ To connect it:
 2. When the business email on the domain exists, run swap-contact to change the Gmail address on every page, and replace the rate card PDF.
 3. robots.txt and sitemap.xml are in the root of the folder. Keep the sitemap's dates up to date when a page changes.
 
-One small thing about `404.html`: it links to the styles with short "relative" paths so that it also works when you double-click it. If someone mistypes an address that is several folders deep (like `/a/b/c`), the 404 page may show without its styling. It still works and still links home. You can change this once you know your final address.
+One small thing about `404.html`: a few lines at the top of the page make its styles and links work even when someone mistypes an address that is several folders deep (like `/a/b/c`).
 
 ---
 
@@ -216,7 +236,7 @@ One small thing about `404.html`: it links to the styles with short "relative" p
 
 ## Owner decisions
 
-Your answers to the earlier questions, kept here so nobody has to ask again. From 9 December 2026, updated 14 December 2026.
+Your answers to the earlier questions, kept here so nobody has to ask again. From 9 December 2026, updated 14 and 31 December 2026.
 
 1. **Street address:** not on the website. The privacy page shows "South Africa". The PDF notice you give clients still shows your address.
 2. **Names:** both are fine. The privacy notice uses your full legal name; the About section uses Moeletsi Melamu.
@@ -233,7 +253,15 @@ Your answers to the earlier questions, kept here so nobody has to ask again. Fro
 13. **Voice:** the site speaks in the first person ("I", "me", "my"), because you run Eletsa Software on your own. The rate card PDF still says "we"; update it when you next revise it.
 14. **Eletsa Personal:** R1,950 with the tag "Launch price · first three clients".
 15. **Privacy notice:** version 2, 14 December 2026.
+16. **Work section:** built, and hidden until you add a real project. Each one carries the label "Built for a client" or "My own demonstration project".
+17. **Movement:** the page moves gently, and people who switch off animation on their device get short fades only. Prices never animate.
 
 ## Questions for the owner
 
-None open at the moment. If something comes up that is not in this folder, it goes here rather than on the site.
+These would help visitors decide, but the answers are not in this folder, so the site says nothing about them yet:
+
+1. **Photo:** do you have a clear photo of yourself for the About section?
+2. **Experience:** is there a true sentence you want to add about your background or training?
+3. **Reply time:** how quickly will you answer a new enquiry, if you want to promise it?
+4. **Service area:** do you work with clients anywhere in South Africa, or only some places? Outside it too?
+5. **First project for the Work section:** which one, what is its live address, and does the client agree in writing to being shown?
