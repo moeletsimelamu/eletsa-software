@@ -10,6 +10,7 @@
       first part of the enquiry form.
    6. The "Copy email address" button.
    The enquiry form itself is in js/contact.js.
+   Anything that only moves is in js/motion.js.
    ===================================================================== */
 
 (function () {

@@ -22,6 +22,7 @@
    15. Footer
    16. Privacy page and 404 page
    17. Toggles, the package row and the message bar on phones
+   18. Movement
    ===================================================================== */
 
 
@@ -2845,6 +2846,332 @@ main:has(.contact) + .site-footer .footer-grid {
   .js { scroll-padding-bottom: 5rem; }
 }
 
+
+/* 18. MOVEMENT ========================================================
+   Everything here only changes opacity and transform, which browsers
+   can do smoothly. js/motion.js adds the classes. Nothing starts hidden
+   unless that script is running.
+
+   There are two versions. Everyone gets the soft fades. Only people who
+   have not asked their device for less movement get things that slide,
+   grow or loop. */
+
+/* Things further down the page fade in once */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transition: opacity var(--slow) var(--ease) var(--wait, 0ms), transform var(--slow) var(--ease) var(--wait, 0ms);
+}
+
+/* The timeline: the numbers fill in as you reach them */
+.steps.is-drawn .step-number::before {
+  opacity: 0;
+  transition: opacity var(--mid) var(--ease);
+}
+
+.steps.is-drawn .is-reached .step-number::before {
+  opacity: 1;
+}
+
+/* A soft shadow under the header once the page has moved */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0.75rem;
+  background: linear-gradient(rgba(52, 35, 26, 0.1), rgba(52, 35, 26, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--mid) var(--ease);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.menu-open .site-header::before {
+  opacity: 0;
+}
+
+/* The line under the menu link of the section you are in */
+.nav-line {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .nav-line {
+    position: absolute;
+    left: 0;
+    bottom: 0.25rem;
+    display: block;
+    width: 100px;                  /* js/motion.js scales it to the link */
+    height: 2px;
+    background: var(--ochre);
+    opacity: 0;
+    transform-origin: left;
+    pointer-events: none;
+    transition: opacity var(--mid) var(--ease);
+  }
+
+  .nav-line.is-shown { opacity: 1; }
+}
+
+/* The hero blocks change tone now and then: a second block on top fades
+   in and out */
+.hero-tone {
+  opacity: 0;
+  transition: opacity 1400ms ease-in-out;
+}
+
+.hero-tone.is-on { opacity: 1; }
+
+/* The honey line that runs along the bottom of a field you are filling in */
+.control {
+  position: relative;
+}
+
+/* Moving between the home page and the privacy page: a quick cross-fade,
+   with the header staying where it is. */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 250ms;
+}
+
+/* The cursor ring is only made by js/motion.js, and only for a mouse */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--mid) var(--ease);
+}
+
+.cursor.is-shown { opacity: 1; }
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ochre);
+  border-radius: 0.875rem;         /* a soft square, like the blocks */
+  transform: scale(0.5);
+  transition: transform var(--mid) var(--ease), opacity var(--mid) var(--ease);
+}
+
+.cursor.is-over::before { transform: none; }
+
+.cursor span {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--paper);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+}
+
+.cursor.is-open span { opacity: 1; }
+.cursor.is-open::before { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transform: translateY(16px);
+  }
+
+  .reveal.is-in {
+    transform: none;
+  }
+
+  /* The hero builds up from the bottom left, block by block */
+  .hero-art rect:not(.hero-tone) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: stack 340ms var(--ease) backwards;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  @keyframes stack {
+    from {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.7);
+    }
+  }
+
+  .hero-art g {
+    transition: transform var(--slow) var(--ease);
+  }
+
+  /* The block rows fill in one block at a time */
+  .pixel-row.is-waiting::after {
+    transform: translateX(-100%);
+  }
+
+  .pixel-row.is-filled::after {
+    transition: transform 800ms steps(8, end);
+  }
+
+  /* The timeline's strong line */
+  .steps.is-drawn li::after {
+    transform: scaleY(var(--drawn, 0));
+    transform-origin: top;
+  }
+
+  /* The closing band */
+  .contact.is-waiting .contact-grid {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  .contact .contact-grid {
+    transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+  }
+
+  .nav-line {
+    transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease);
+  }
+
+  /* How far down the page you are */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--honey);
+    transform: scaleX(var(--read, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .control::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ochre);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+    transition: transform var(--mid) var(--ease);
+  }
+
+  .control:focus-within::after {
+    transform: none;
+  }
+
+  /* The phone menu's links arrive one after another */
+  .site-nav.is-open > *,
+  .site-nav.is-open .nav-list li {
+    animation: arrive var(--mid) var(--ease) backwards;
+  }
+
+  .site-nav.is-open .nav-list { animation: none; }
+  .site-nav.is-open .nav-list li:nth-child(2) { animation-delay: 45ms; }
+  .site-nav.is-open .nav-list li:nth-child(3) { animation-delay: 90ms; }
+  .site-nav.is-open .nav-list li:nth-child(4) { animation-delay: 135ms; }
+  .site-nav.is-open .nav-list li:nth-child(5) { animation-delay: 180ms; }
+  .site-nav.is-open .nav-list li:nth-child(6) { animation-delay: 225ms; }
+  .site-nav.is-open .nav-cta { animation-delay: 270ms; }
+  .site-nav.is-open .menu-contact { animation-delay: 315ms; }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .menu-icon span { transition: transform var(--mid) var(--ease), opacity var(--fast) var(--ease); }
+
+  .message-bar { transform: translateY(100%); }
+  .message-bar.is-shown { transform: none; }
+
+  .toast { transform: translate(-50%, 0.75rem); transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease), visibility 0s var(--mid); }
+  .toast.is-shown { transform: translate(-50%, 0); transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease); }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Cards lift a little under the mouse */
+    .package,
+    .personal,
+    .offer,
+    .discovery {
+      transition: transform var(--mid) var(--ease);
+    }
+
+    .package:hover,
+    .personal:hover,
+    .offer:hover,
+    .discovery:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Two things move slightly slower than the page: the hero blocks and
+       the big Sesotho words. js/motion.js does the same for browsers that
+       cannot do it here. */
+    @supports (animation-timeline: view()) {
+      .hero-art-wide {
+        animation: drift-down linear both;
+        animation-timeline: view();
+        animation-range: exit;
+      }
+
+      .sesotho i {
+        animation: drift-across linear both;
+        animation-timeline: view();
+      }
+
+      @keyframes drift-down {
+        to { transform: translateY(24px); }
+      }
+
+      @keyframes drift-across {
+        from { transform: translateY(18px); }
+        to { transform: translateY(-18px); }
+      }
+    }
+  }
+}
+
+/* Less movement: the fades stay, but shorter, and the page changes
+   without the header or anything else sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal.is-in {
+    transition-duration: var(--mid);
+    transition-delay: 0ms;
+  }
+
+  .sending-blocks i {
+    animation: none;
+  }
+
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}
+
 @media print {
   .site-header { position: static; }
+  .reveal { opacity: 1; transform: none; }
 }
