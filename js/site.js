@@ -1,58 +1,274 @@
 /* =====================================================================
-   Eletsa Software: the mobile menu button.
+   Eletsa Software: the working parts of every page.
 
-   This is the only JavaScript on the site. Everything still works
-   without it: if JavaScript is off, the menu links simply show as a
-   list in the header instead of folding behind a "Menu" button.
-
-   How it works:
-   1. It adds the class "js" to the <html> element straight away. The
-      CSS only folds the menu away when that class is there.
-   2. Pressing the Menu button opens or closes the menu, and tells
-      screen readers whether it is open (aria-expanded).
-   3. Pressing Escape, or choosing a link, closes the menu again.
+   Everything on the site can be read without this script. It adds:
+   1. The phone menu.
+   2. The "See what is included" toggles, closed on phones to begin with.
+   3. The package row you swipe on phones.
+   4. The "Message me" bar at the bottom of a phone screen.
+   The enquiry form itself is in js/contact.js.
    ===================================================================== */
 
-document.documentElement.classList.add("js");
+(function () {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
-  var button = document.querySelector(".menu-toggle");
-  var nav = document.getElementById("site-nav");
+  var root = document.documentElement;
+  var phone = window.matchMedia("(max-width: 47.99rem)");
+  var lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (!button || !nav) {
-    return;
+  setUpMenu();
+  setUpFolds();
+  setUpPackageRow();
+  setUpMessageBar();
+
+
+  /* 1. THE PHONE MENU ------------------------------------------------- */
+
+  function setUpMenu() {
+    var button = document.querySelector(".menu-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!button || !nav) {
+      return;
+    }
+
+    var word = button.querySelector(".menu-word");
+    var wide = window.matchMedia("(min-width: 64rem)");
+
+    // While the menu is open, the rest of the page cannot be used
+    var behind = document.querySelectorAll("main, .site-footer, .skip-link, .message-bar, .brand");
+
+    function setOpen(open) {
+      nav.classList.toggle("is-open", open);
+      root.classList.toggle("menu-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      word.textContent = open ? "Close" : "Menu";
+      behind.forEach(function (part) {
+        part.inert = open;
+      });
+    }
+
+    function isOpen() {
+      return nav.classList.contains("is-open");
+    }
+
+    button.addEventListener("click", function () {
+      setOpen(!isOpen());
+    });
+
+    // Choosing a link closes the menu, and the link then does its job
+    nav.addEventListener("click", function (event) {
+      if (isOpen() && event.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!isOpen()) {
+        return;
+      }
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.focus();
+      }
+      // Tab goes round and round inside the menu
+      if (event.key === "Tab") {
+        var links = nav.querySelectorAll("a");
+        var last = links[links.length - 1];
+        if (event.shiftKey && document.activeElement === button) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          button.focus();
+        }
+      }
+    });
+
+    // Turning a tablet sideways can make the screen wide enough for the
+    // full menu
+    wide.addEventListener("change", function () {
+      setOpen(false);
+    });
+
+    // Coming back with the Back button should not show an open menu
+    window.addEventListener("pagehide", function () {
+      setOpen(false);
+    });
   }
 
-  function openMenu() {
-    nav.classList.add("is-open");
-    button.setAttribute("aria-expanded", "true");
+
+  /* 2. TOGGLES -------------------------------------------------------- */
+
+  function setUpFolds() {
+    var phoneFolds = document.querySelectorAll(".fold-phone");
+
+    // Phones: closed, except the ones marked .fold-first.
+    // Wider screens: all open.
+    function arrange() {
+      phoneFolds.forEach(function (fold) {
+        fold.open = !phone.matches || fold.classList.contains("fold-first");
+        var heading = fold.querySelector("summary.fold-heading");
+        if (heading) {
+          // On wide screens it is only a heading, so Tab skips it
+          heading.tabIndex = phone.matches ? 0 : -1;
+        }
+      });
+      root.classList.add("folds-ready");
+    }
+
+    arrange();
+    phone.addEventListener("change", arrange);
+
+    document.addEventListener("click", function (event) {
+      var summary = event.target.closest(".fold > summary");
+      if (!summary) {
+        return;
+      }
+      event.preventDefault();
+
+      var fold = summary.parentElement;
+      var open = !fold.open || fold.classList.contains("is-closing");
+      // The three package cards open together, so you can swipe across
+      // and compare them
+      var row = fold.closest(".packages");
+      var folds = row ? row.querySelectorAll(".fold") : [fold];
+      folds.forEach(function (each) {
+        slide(each, open);
+      });
+    });
   }
 
-  function closeMenu() {
-    nav.classList.remove("is-open");
-    button.setAttribute("aria-expanded", "false");
+  // Opens or closes one toggle, easing its height
+  function slide(fold, open) {
+    var body = fold.querySelector(".fold-body");
+    var from = fold.open ? body.offsetHeight : 0;
+
+    if (fold.sliding) {
+      fold.sliding.cancel();
+    }
+    fold.classList.toggle("is-closing", !open);
+    fold.open = true;
+
+    var to = open ? body.scrollHeight : 0;
+    var frames = lessMotion.matches
+      ? { opacity: open ? [0, 1] : [1, 0] }
+      : { height: [from + "px", to + "px"], opacity: open ? [0, 1] : [1, 0] };
+
+    fold.sliding = body.animate(frames, {
+      duration: lessMotion.matches ? 160 : 320,
+      easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
+    });
+    fold.sliding.onfinish = function () {
+      fold.open = open;
+      fold.classList.remove("is-closing");
+      fold.sliding = null;
+    };
   }
 
-  button.addEventListener("click", function () {
-    if (nav.classList.contains("is-open")) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
 
-  // Escape closes the menu and puts keyboard focus back on the button
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
-      closeMenu();
-      button.focus();
-    }
-  });
+  /* 3. THE PACKAGE ROW ------------------------------------------------ */
 
-  // Choosing a link in the menu closes it
-  nav.addEventListener("click", function (event) {
-    if (event.target.closest("a")) {
-      closeMenu();
+  function setUpPackageRow() {
+    var row = document.querySelector(".packages");
+    if (!row) {
+      return;
     }
-  });
-});
+
+    var cards = Array.prototype.slice.call(row.children);
+    var tabs = document.createElement("div");
+    var current = -1;
+
+    tabs.className = "package-tabs";
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Website packages");
+
+    cards.forEach(function (card, index) {
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.textContent = card.querySelector("h3").textContent;
+      tab.addEventListener("click", function () {
+        goTo(index, lessMotion.matches ? "auto" : "smooth");
+      });
+      tabs.appendChild(tab);
+    });
+    row.parentNode.insertBefore(tabs, row);
+
+    function goTo(index, behavior) {
+      var card = cards[index];
+      row.scrollTo({
+        left: card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2,
+        behavior: behavior
+      });
+    }
+
+    // Marks the name of the card nearest the middle
+    function mark() {
+      var middle = row.scrollLeft + row.clientWidth / 2;
+      var nearest = 0;
+      cards.forEach(function (card, index) {
+        var best = cards[nearest];
+        if (Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle) <
+            Math.abs(best.offsetLeft + best.offsetWidth / 2 - middle)) {
+          nearest = index;
+        }
+      });
+      if (nearest === current) {
+        return;
+      }
+      current = nearest;
+      Array.prototype.forEach.call(tabs.children, function (tab, index) {
+        if (index === nearest) {
+          tab.setAttribute("aria-current", "true");
+        } else {
+          tab.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    // Open on the recommended package
+    function start() {
+      if (phone.matches) {
+        goTo(cards.findIndex(function (card) {
+          return card.querySelector(".badge");
+        }), "auto");
+        mark();
+      }
+    }
+
+    row.addEventListener("scroll", mark, { passive: true });
+    phone.addEventListener("change", start);
+    start();
+  }
+
+
+  /* 4. THE "MESSAGE ME" BAR ------------------------------------------- */
+
+  function setUpMessageBar() {
+    var bar = document.querySelector(".message-bar");
+    var hero = document.querySelector(".hero");
+    var contact = document.getElementById("contact");
+    if (!bar || !hero || !contact || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    var heroSeen = true;
+    var contactReached = false;
+    bar.hidden = false;
+
+    function update() {
+      bar.classList.toggle("is-shown", !heroSeen && !contactReached);
+    }
+
+    new IntersectionObserver(function (entries) {
+      heroSeen = entries[entries.length - 1].isIntersecting;
+      update();
+    }, { rootMargin: "-80px 0px 0px" }).observe(hero); // 80px: behind the header
+
+    // "Reached" stays true for everything below the contact section too
+    new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      contactReached = entry.isIntersecting || entry.boundingClientRect.top < 0;
+      update();
+    }).observe(contact);
+  }
+})();
