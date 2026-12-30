@@ -796,7 +796,6 @@ section[id] {
   position: relative;
   overflow: hidden;
   padding-top: clamp(2rem, 1rem + 4.4vw, 5.5rem);
-  padding-bottom: 0;
 }
 
 .hero-grid {
@@ -824,12 +823,6 @@ section[id] {
 .hero .lead {
   max-width: 35rem;
   margin-bottom: var(--space-6);
-}
-
-.price-note {
-  margin: var(--space-4) 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
 }
 
 /* The blocks stand on the bottom edge of the hero */
@@ -875,6 +868,45 @@ section[id] {
   .hero-art-wide {
     display: block;
     align-self: end;
+  }
+}
+
+/* Four facts under the hero */
+.trust {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-5);
+  border-top: 2px solid var(--espresso);
+}
+
+.trust li {
+  display: flex;
+  gap: var(--space-3);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.trust li::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.36em;
+  border-radius: 2px;
+  background: var(--ochre);
+}
+
+@media (min-width: 40rem) {
+  .trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .trust {
+    grid-template-columns: 1fr 1.35fr 1.1fr 1.1fr;
   }
 }
 
@@ -1028,7 +1060,7 @@ section[id] {
   @supports (grid-template-rows: subgrid) {
     .package {
       display: grid;
-      grid-row: span 6;
+      grid-row: span 7;
       grid-template-rows: subgrid;
     }
   }
@@ -1489,7 +1521,7 @@ section[id] {
   @supports (grid-template-rows: subgrid) {
     .care-plan {
       display: grid;
-      grid-row: span 5;
+      grid-row: span 6;
       grid-template-rows: subgrid;
     }
   }
@@ -1757,6 +1789,38 @@ section[id] {
 }
 
 
+/* QUESTIONS ----------------------------------------------------------- */
+
+.questions {
+  border-top: 2px solid var(--espresso);
+}
+
+.questions .fold {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.questions h3 {
+  margin: 0;
+  font-size: var(--h4);
+}
+
+.questions .fold > summary {
+  min-height: 3.5rem;
+}
+
+@media (min-width: 48rem) {
+  .questions .fold > summary {
+    min-height: 4rem;
+  }
+}
+
+.questions .fold-body p {
+  max-width: 46rem;
+  margin: 0;
+  padding-bottom: var(--space-5);
+}
+
+
 /* 13. ABOUT ===========================================================
    One big moment: the two Sesotho words the studio is named after. */
 
@@ -1885,6 +1949,114 @@ section[id] {
   max-width: 100%;
   overflow-wrap: anywhere;
   color: var(--paper);
+}
+
+/* "Copy email address": for visitors whose device has no mail app */
+.copy-button {
+  grid-column: 2;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft-on-dark);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease);
+}
+
+.copy-button:active { color: var(--honey); }
+
+@media (hover: hover) {
+  .copy-button:hover { color: var(--honey); }
+}
+
+/* The short "Copied" note at the bottom of the screen */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--honey);
+  color: var(--espresso);
+  font-weight: 650;
+  line-height: 1.2;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity var(--mid) var(--ease), visibility 0s var(--mid);
+}
+
+.toast::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--espresso);
+}
+
+.toast.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--mid) var(--ease);
+}
+
+/* "What happens next", beside the form on wide screens. On phones the
+   same three steps are already just above, in "How a project runs". */
+.next-steps {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .next-steps {
+    display: block;
+    margin-top: var(--space-7);
+  }
+
+  .next-steps h3 {
+    margin-bottom: var(--space-4);
+    font-size: var(--h4);
+    color: var(--paper);
+  }
+
+  .next-steps ol {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+    counter-reset: next;
+  }
+
+  .next-steps li {
+    counter-increment: next;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    max-width: 26rem;
+    line-height: 1.45;
+  }
+
+  .next-steps li::before {
+    content: counter(next);
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    margin-top: -0.2rem;
+    border-radius: var(--radius-sm);
+    background: rgba(227, 169, 60, 0.18);
+    color: var(--honey);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
 }
 
 .contact-note {
@@ -2078,6 +2250,28 @@ section[id] {
 
 .button:disabled {
   cursor: progress;
+}
+
+/* While it sends, three blocks blink in turn beside "Sending" */
+.sending-blocks {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.sending-blocks i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: currentColor;
+  animation: blink 900ms infinite both;
+}
+
+.sending-blocks i:nth-child(2) { animation-delay: 150ms; }
+.sending-blocks i:nth-child(3) { animation-delay: 300ms; }
+
+@keyframes blink {
+  0%, 60%, 100% { opacity: 0.25; }
+  30% { opacity: 1; }
 }
 
 /* The thank-you or error message under the button */

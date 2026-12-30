@@ -6,6 +6,9 @@
    2. The "See what is included" toggles, closed on phones to begin with.
    3. The package row you swipe on phones.
    4. The "Message me" bar at the bottom of a phone screen.
+   5. The "Start with..." and "Ask about..." buttons, which fill in the
+      first part of the enquiry form.
+   6. The "Copy email address" button.
    The enquiry form itself is in js/contact.js.
    ===================================================================== */
 
@@ -20,6 +23,8 @@
   setUpFolds();
   setUpPackageRow();
   setUpMessageBar();
+  setUpTopicButtons();
+  setUpCopyButton();
 
 
   /* 1. THE PHONE MENU ------------------------------------------------- */
@@ -270,5 +275,105 @@
       contactReached = entry.isIntersecting || entry.boundingClientRect.top < 0;
       update();
     }).observe(contact);
+  }
+
+
+  /* 5. BUTTONS THAT FILL IN THE FORM ------------------------------------
+     Each button is a link such as
+       <a href="?topic=business#contact" data-need="Website"
+          data-line="I'm interested in the Business website package.">
+     data-need must match one of the choices in "What do you need?". */
+
+  function setUpTopicButtons() {
+    var contact = document.getElementById("contact");
+    var need = document.getElementById("enquiry-need");
+    var message = document.getElementById("enquiry-message");
+    var lastLine = "";
+    if (!contact || !need || !message) {
+      return;
+    }
+
+    function fillIn(link) {
+      var line = link.dataset.line;
+      var text = message.value;
+
+      need.value = link.dataset.need;
+
+      // Swap the sentence from an earlier button for the new one, but
+      // never touch anything the visitor has typed
+      if (text.trim() === "") {
+        message.value = line + "\n";
+      } else if (lastLine && text.indexOf(lastLine) === 0) {
+        message.value = line + text.slice(lastLine.length);
+      }
+      lastLine = line;
+    }
+
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("a[data-line]");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      fillIn(link);
+
+      // Changes the address without loading the page again, so the Back
+      // button returns to the card the visitor was reading
+      history.pushState(null, "", link.getAttribute("href"));
+      contact.scrollIntoView();
+
+      // With a mouse, the typing cursor is put in the message. On a phone
+      // that would open the keyboard unasked, so only the section is
+      // marked as the current place.
+      if (window.matchMedia("(pointer: fine)").matches) {
+        message.focus({ preventScroll: true });
+        message.setSelectionRange(message.value.length, message.value.length);
+      } else {
+        contact.tabIndex = -1;
+        contact.focus({ preventScroll: true });
+      }
+    });
+
+    // Someone opened a link such as eletsasoftware.co.za/?topic=business
+    var topic = new URLSearchParams(location.search).get("topic");
+    document.querySelectorAll("a[data-line]").forEach(function (link) {
+      if (topic && link.getAttribute("href") === "?topic=" + topic + "#contact") {
+        fillIn(link);
+      }
+    });
+  }
+
+
+  /* 6. COPY EMAIL ADDRESS --------------------------------------------- */
+
+  function setUpCopyButton() {
+    var button = document.querySelector(".copy-button");
+    if (!button || !navigator.clipboard) {
+      return;
+    }
+
+    // The address is read from the email link beside the button, so
+    // there is only one place to change it
+    var email = button.parentElement.querySelector('a[href^="mailto:"]').textContent.trim();
+    var toast = document.createElement("div");
+    var timer;
+
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+    button.hidden = false;
+
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(email).then(function () {
+        toast.textContent = button.dataset.done;
+        toast.classList.add("is-shown");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.remove("is-shown");
+        }, 2200);
+      }, function () {
+        // Copying is blocked: the address is still there to select
+      });
+    });
   }
 })();

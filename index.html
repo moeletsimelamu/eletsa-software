@@ -111,8 +111,6 @@
             <a class="button" href="#contact">Tell me what you are building</a>
             <a class="button button-outline" href="#websites">See the packages</a>
           </div>
-
-          <p class="price-note">Prices are in rand and shown openly on this page.</p>
         </div>
 
         <!-- Decorative only: square "pixels" stacking up, like the dot in the
@@ -160,6 +158,16 @@
           <rect style="--i:8" x="432" y="0"   width="44" height="44" rx="10" fill="#9C6B14"/>
         </svg>
       </div>
+
+      <!-- Four facts that are all explained further down the page -->
+      <div class="container">
+        <ul class="trust">
+          <li>Prices shown openly in rand</li>
+          <li>A written scope, price and timeline before any work starts</li>
+          <li>You deal directly with the developer</li>
+          <li>30 days of defect support after launch</li>
+        </ul>
+      </div>
     </section>
 
 
@@ -172,6 +180,11 @@
           <p class="eyebrow">Website packages</p>
           <h2 id="websites-title">Pick your <em>starting point.</em></h2>
         </div>
+
+        <!-- HOW THE "START WITH..." BUTTONS WORK, here and further down.
+             Each one goes to the contact section. js/site.js then picks the
+             "What do you need?" option in data-need, and starts the message
+             with the sentence in data-line, which the visitor can edit. -->
 
         <ul class="packages">
           <!-- Launch -->
@@ -200,6 +213,7 @@
             </ul>
               </div>
             </details>
+            <a class="button button-outline" href="?topic=launch#contact" data-need="Website" data-line="I'm interested in the Launch website package.">Start with Launch</a>
           </li>
 
           <!-- Business (the label is from the rate card) -->
@@ -228,6 +242,7 @@
             </ul>
               </div>
             </details>
+            <a class="button" href="?topic=business#contact" data-need="Website" data-line="I'm interested in the Business website package.">Start with Business</a>
           </li>
 
           <!-- Signature -->
@@ -256,6 +271,7 @@
             </ul>
               </div>
             </details>
+            <a class="button button-outline" href="?topic=signature#contact" data-need="Website" data-line="I'm interested in the Signature website package.">Start with Signature</a>
           </li>
         </ul>
 
@@ -275,6 +291,7 @@
             <p class="personal-text">One-page portfolio website for students, graduates, job seekers and freelancers: introduction and profile, CV and downloadable CV, skills, education, projects and achievements, professional links, contact section, mobile-responsive design and basic SEO. About 1 week, 1 revision round, 30-day defect support. Extras are quoted separately.</p>
               </div>
             </details>
+            <a class="button button-outline" href="?topic=personal#contact" data-need="Website" data-line="I'm interested in an Eletsa Personal portfolio website.">Start with Eletsa Personal</a>
           </div>
 
           <!-- Founding client offer, worded exactly as on the rate card.
@@ -322,6 +339,7 @@
               <p class="muted">One repetitive process, handled for you.</p>
             </div>
             <p class="item-price"><small>from</small> R8,500</p>
+            <a class="link-go" href="?topic=automation#contact" data-need="Custom software or tool" data-line="I'd like to ask about workflow automation.">Ask about automation</a>
           </li>
           <li>
             <div class="item-text">
@@ -329,6 +347,7 @@
               <p class="muted">Products, cart and card payments.</p>
             </div>
             <p class="item-price"><small>from</small> R25,000</p>
+            <a class="link-go" href="?topic=store#contact" data-need="Custom software or tool" data-line="I'd like to ask about an online store.">Ask about a store</a>
           </li>
           <li>
             <div class="item-text">
@@ -336,6 +355,7 @@
               <p class="muted">One important job: a portal, tracker or booking system.</p>
             </div>
             <p class="item-price"><small>from</small> R25,000</p>
+            <a class="link-go" href="?topic=application#contact" data-need="Custom software or tool" data-line="I'd like to ask about a focused web application.">Ask about a web app</a>
           </li>
           <li>
             <div class="item-text">
@@ -343,6 +363,7 @@
               <p class="muted">Connected modules: clients, stock, jobs and reports.</p>
             </div>
             <p class="item-price"><small>from</small> R55,000</p>
+            <a class="link-go" href="?topic=system#contact" data-need="Custom software or tool" data-line="I'd like to ask about a business management system.">Ask about a system</a>
           </li>
         </ul>
 
@@ -355,6 +376,7 @@
             <p class="price">R2,500</p>
           </div>
           <p>Start here for software: requirements, the problem defined, functional scope, technical approach, simple wireframes where useful, a written scope and a quotation. <strong>Credited to your project if it starts within 30 days.</strong></p>
+          <a class="button button-outline" href="?topic=discovery#contact" data-need="Custom software or tool" data-line="I'd like to start with paid discovery.">Start with discovery</a>
         </div>
       </div>
     </section>
@@ -385,6 +407,7 @@
               <li>Monthly backups</li>
             </ul>
             <p class="care-reply">Reply in 3 business days</p>
+            <a class="button button-outline" href="?topic=care#contact" data-need="Care for an existing site" data-line="I'd like to ask about the Care plan.">Ask about Care</a>
           </li>
           <li class="care-plan">
             <h3>Care Plus</h3>
@@ -397,6 +420,7 @@
               <li>Uptime and SSL checks</li>
             </ul>
             <p class="care-reply">Reply in 2 business days</p>
+            <a class="button button-outline" href="?topic=care-plus#contact" data-need="Care for an existing site" data-line="I'd like to ask about the Care Plus plan.">Ask about Care Plus</a>
           </li>
           <li class="care-plan">
             <h3>Care Priority</h3>
@@ -409,6 +433,7 @@
               <li>Quarterly speed and SEO review</li>
             </ul>
             <p class="care-reply">Reply in 1 business day</p>
+            <a class="button button-outline" href="?topic=care-priority#contact" data-need="Care for an existing site" data-line="I'd like to ask about the Care Priority plan.">Ask about Care Priority</a>
           </li>
         </ul>
 
@@ -432,6 +457,7 @@
             <h3>Software Care</h3>
             <p class="price"><small>from</small> R2,500 <small>per month</small></p>
             <p>6 hours of my working time each month. Reply within 1 business day.</p>
+            <a class="button" href="?topic=software-care#contact" data-need="Custom software or tool" data-line="I'd like to ask about Software Care.">Ask about Software Care</a>
           </div>
           <details class="fold fold-phone" open>
             <summary>See what is covered</summary>
@@ -532,6 +558,8 @@
               </ul>
               </div>
             </details>
+
+            <a class="button button-outline addons-button" href="?topic=add-ons#contact" data-need="Website" data-line="I'd like to ask about add-ons for my website.">Ask about add-ons</a>
           </div>
         </div>
       </div>
@@ -552,6 +580,8 @@
           <li><span class="step-number" aria-hidden="true">4</span><h3>Build and review</h3><p>You see progress along the way and give your changes in revision rounds.</p></li>
           <li><span class="step-number" aria-hidden="true">5</span><h3>Launch and handover</h3><p>Balance paid, site live, handover done, then 30 days of defect support.</p></li>
         </ol>
+
+        <p class="steps-button"><a class="button" href="#contact">Tell me the goal</a></p>
 
         <!-- Payment and terms, exactly as on the rate card -->
         <details class="fold fold-phone terms" open>
@@ -598,6 +628,59 @@
     </section>
 
 
+    <!-- =========================== QUESTIONS ===========================
+         Every answer repeats something on this page or the rate card. If a
+         price, timeline or term changes, change it here too. -->
+    <section class="section section-quiet surface-paper" id="questions" aria-labelledby="questions-title">
+      <div class="container">
+        <div class="pixel-row" aria-hidden="true"></div>
+
+        <div class="section-head">
+          <h2 id="questions-title">Before you <em>message me.</em></h2>
+        </div>
+
+        <div class="questions">
+          <details class="fold">
+            <summary class="fold-heading"><h3>What will it cost?</h3></summary>
+            <div class="fold-body">
+              <p>An Eletsa Personal website is R1,950. Launch is R3,500, Business is R7,500 and Signature is from R17,500. Custom software is from R8,500 and begins with paid discovery, which is R2,500. Domain and hosting are paid by you to the provider.</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary class="fold-heading"><h3>How long does it take?</h3></summary>
+            <div class="fold-body">
+              <p>Eletsa Personal takes about 1 week, Launch 1–2 weeks, Business 3–4 weeks and Signature 6–8 weeks. The timeline starts when your deposit and content arrive. For custom software, you get the timeline in writing before any work starts.</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary class="fold-heading"><h3>Who builds it?</h3></summary>
+            <div class="fold-body">
+              <p>I do. My name is Moeletsi Melamu, I am a .NET full-stack developer based in South Africa, and you deal directly with me.</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary class="fold-heading"><h3>What if I want changes?</h3></summary>
+            <div class="fold-body">
+              <p>You give your changes in revision rounds: 1 with Eletsa Personal, 2 with Launch or Business and 3 with Signature. An extra round is R700. Anything outside the agreed scope is quoted before it is done.</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary class="fold-heading"><h3>How does payment work?</h3></summary>
+            <div class="fold-body">
+              <p>For Launch, Business and Eletsa Personal you pay a 50% deposit before work begins, and 50% before launch and handover. For Signature and custom software you pay 40% to start, 30% when you approve the working build and 30% before launch. Projects above R55,000 are billed in monthly milestones.</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary class="fold-heading"><h3>What happens after launch?</h3></summary>
+            <div class="fold-body">
+              <p>You get the handover, then 30 days of defect support: I fix agreed features that do not work as agreed. If you want your site looked after every month after that, Care is R400 a month, Care Plus R800 and Care Priority R1,800.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ============================= ABOUT ============================= -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container">
@@ -618,6 +701,16 @@
         <div class="contact-intro">
           <h2 id="contact-title">What are you <em>building?</em></h2>
           <p class="lead">Starting, growing or changing something, tell me about it.</p>
+
+          <!-- Taken from steps 1 to 3 of "How a project runs" -->
+          <div class="next-steps">
+            <h3>What happens next</h3>
+            <ol>
+              <li>A short call checks that we are a good fit.</li>
+              <li>You get a written scope, price and timeline.</li>
+              <li>You pay the deposit and send text and images. The timeline starts.</li>
+            </ol>
+          </div>
         </div>
 
         <!-- Enquiry form. It is sent by js/contact.js to Web3Forms, which
@@ -638,18 +731,19 @@
 
           <div class="field">
             <label for="enquiry-name">Name</label>
-            <input id="enquiry-name" name="name" type="text" autocomplete="name" required aria-describedby="enquiry-name-error">
+            <div class="control"><input id="enquiry-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required aria-describedby="enquiry-name-error"></div>
             <p class="field-error" id="enquiry-name-error"></p>
           </div>
 
           <div class="field">
             <label for="enquiry-email">Email</label>
-            <input id="enquiry-email" name="email" type="email" autocomplete="email" required aria-describedby="enquiry-email-error">
+            <div class="control"><input id="enquiry-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required aria-describedby="enquiry-email-error"></div>
             <p class="field-error" id="enquiry-email-error"></p>
           </div>
 
           <div class="field">
             <label for="enquiry-need">What do you need? <span class="optional">(optional)</span></label>
+            <div class="control">
             <select id="enquiry-need" name="need" autocomplete="off">
               <option value="">Choose one</option>
               <option>Website</option>
@@ -657,11 +751,12 @@
               <option>Care for an existing site</option>
               <option>Not sure yet</option>
             </select>
+            </div>
           </div>
 
           <div class="field">
             <label for="enquiry-message">Message</label>
-            <textarea id="enquiry-message" name="message" rows="6" required aria-describedby="enquiry-message-error"></textarea>
+            <div class="control"><textarea id="enquiry-message" name="message" rows="6" autocomplete="off" enterkeyhint="enter" required aria-describedby="enquiry-message-error"></textarea></div>
             <p class="field-error" id="enquiry-message-error"></p>
           </div>
 
@@ -679,9 +774,11 @@
              script, so the contact details stay in the HTML pages. -->
         <template id="enquiry-sent">
           <p>Thank you. Your enquiry has been sent.</p>
+          <p>Next, a short call checks that we are a good fit. Then you get a written scope, price and timeline.</p>
         </template>
         <template id="enquiry-failed">
           <p>Sorry, your enquiry could not be sent. Please email me at <a href="mailto:eletsasoftware@gmail.com">eletsasoftware@gmail.com</a> or message me on Instagram at <a href="https://www.instagram.com/eletsasoftware/">@eletsasoftware</a>.</p>
+          <p>What you typed is still in the form.</p>
         </template>
 
         <div class="contact-direct">
@@ -693,6 +790,8 @@
             <li>
               <span class="contact-label">Email</span>
               <a class="link-tap" href="mailto:eletsasoftware@gmail.com">eletsasoftware@gmail.com</a>
+              <!-- Shown by js/site.js, because copying needs JavaScript -->
+              <button class="copy-button" type="button" data-done="Copied" hidden>Copy email address</button>
             </li>
             <li>
               <span class="contact-label">Instagram</span>

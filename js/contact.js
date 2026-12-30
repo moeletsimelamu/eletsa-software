@@ -31,7 +31,8 @@ var WHATSAPP_NUMBER = "";
       appears under any field that needs fixing, and the cursor moves
       to the first one.
    3. The form is sent to Web3Forms in the background, so the page does
-      not reload. The button is switched off while it sends.
+      not reload. The button is switched off while it sends, and says
+      "Sending" and then "Sent".
    4. A thank-you message, or an error message with the email and
       Instagram links, appears under the button. Screen readers read it
       out. After a successful send the form is cleared.
@@ -159,7 +160,7 @@ function setUpEnquiryForm() {
 
     var buttonHadFocus = document.activeElement === button;
     button.disabled = true;
-    button.textContent = "Sending…";
+    button.innerHTML = 'Sending <span class="sending-blocks" aria-hidden="true"><i></i><i></i><i></i></span>';
 
     var data = Object.fromEntries(new FormData(form));
 
@@ -181,17 +182,23 @@ function setUpEnquiryForm() {
         return false;
       })
       .then(function (sent) {
-        button.disabled = false;
-        button.textContent = buttonText;
-        if (buttonHadFocus) {
-          button.focus();
-        }
-
         if (sent) {
           form.reset();
+          button.textContent = "Sent";
+          setTimeout(readyAgain, 4000);
           showStatus("enquiry-sent", "success");
         } else {
+          readyAgain();
           showStatus("enquiry-failed", "error");
+        }
+
+        function readyAgain() {
+          button.disabled = false;
+          button.textContent = buttonText;
+          // Put keyboard focus back if switching the button off lost it
+          if (buttonHadFocus && document.activeElement === document.body) {
+            button.focus({ preventScroll: true });
+          }
         }
       });
   });
