@@ -1,42 +1,40 @@
 /* =====================================================================
-   Eletsa Software: the list of finished work.
+   Eletsa Software: the list of finished client work.
 
    While the list below is empty, the site shows no "Work" section, no
    menu link and no gap. Add the first entry and the section appears
-   between "Custom software" and "Website care".
+   between "Website care" and "Add-ons".
+
+   Real client work only: nothing made up, no demonstrations and no
+   projects of my own.
 
    ---------------------------------------------------------------------
-   HOW TO ADD AN ENTRY
+   WHAT EACH ENTRY HOLDS
    ---------------------------------------------------------------------
-   1. Put the picture (and video, if you have one) in assets/work/.
-      Pictures: .webp or .jpg, about 1600 pixels wide for a laptop view
-      or 800 for a phone view. Videos: .mp4 without sound, 5 to 15
-      seconds, under about 3 MB.
-   2. Copy the example below into the list, between [ and ], and change
-      every value. Put a comma between entries.
-   3. Only add real work, and only with the client's written permission.
+   package       What the client bought. It decides which group the
+                 project goes in, so it must be true. One of:
+                 "launch", "business", "signature", "personal",
+                 "software" or "care".
+   clientAgreed  true, without quotes, once the client has agreed in
+                 writing to be shown. Anything else and the entry stays
+                 hidden.
+   title         The name of the project.
+   line          One line that says what it is.
+   frame         "laptop" or "phone": what the picture is shown in.
+   image         The picture, for example in assets/work/. With a video,
+                 this is the still picture people see first.
+   width, height The picture's real size in pixels, without quotes.
+   alt           What the picture shows, for people who cannot see it.
+   video         Leave out if there is none. An .mp4 without sound,
+                 5 to 15 seconds, under about 3 MB.
+   link          Leave out if the project is not live. Also add the
+                 address to ALLOWED_SCRIPT_LINKS in
+                 scripts/check-prices.mjs, then run the check.
 
-     {
-       title: "Name of the project",
-       line: "One line that says what it is.",
-
-       // One of these two, exactly as written. Nothing else is accepted:
-       //   "Built for a client"
-       //   "My own demonstration project"
-       label: "Built for a client",
-
-       frame: "laptop",                 // or "phone"
-       image: "assets/work/name.webp",  // also the still picture for a video
-       width: 1600,                     // the picture's real size in pixels
-       height: 1000,
-       alt: "What the picture shows, for people who cannot see it.",
-
-       video: "assets/work/name.mp4",   // leave this line out if there is none
-       link: "https://example.co.za/"   // leave this line out if it is not live
-     }
-
-   4. If you use "link", also add that address to ALLOWED_SCRIPT_LINKS in
-      scripts/check-prices.mjs, then run the check.
+   Each entry goes between { and }, with a comma after every line and
+   between entries. README.md explains it step by step under "Adding
+   finished work". Prices are never typed here: the section reads them
+   from the package cards on the page.
    ===================================================================== */
 
 window.ELETSA_WORK = [];

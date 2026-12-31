@@ -72,7 +72,6 @@ const ALLOWED_LINKS = [
 const ALLOWED_SCRIPT_LINKS = [
   "https://api.web3forms.com/submit", // where the enquiry form is sent
   "https://wa.me/",                   // the WhatsApp button
-  "https://example.co.za/",           // the example in js/work.js
   // Add the live address of a finished project here when you add it to
   // the list in js/work.js.
 ];

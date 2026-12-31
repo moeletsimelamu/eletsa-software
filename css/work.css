@@ -4,6 +4,126 @@
    sizes and speeds come from css/styles.css.
    ===================================================================== */
 
+/* One group for each package: its name, price and button, then the work */
+.work-group {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+.work-group + .work-group {
+  margin-top: var(--space-7);
+}
+
+.work-group[hidden] {
+  display: none;
+}
+
+/* With a filter on, the first group you see needs no space above it */
+.work-group[hidden] + .work-group:not(.work-group:not([hidden]) ~ .work-group) {
+  margin-top: 0;
+}
+
+.work-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--espresso);
+}
+
+.work-group-head h3,
+.work-group-head .price {
+  margin: 0;
+}
+
+.work-group-head h3 {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+}
+
+.work-group-head .price {
+  font-size: 1.5rem;
+}
+
+.work-group-head .button {
+  margin-left: auto;
+}
+
+/* The buttons that show one package at a time */
+.work-chips {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(var(--edge) * -1) var(--space-5);
+  padding: var(--space-1) var(--edge);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+
+.work-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.work-chip {
+  flex: none;
+  min-height: 2.75rem;            /* 44px */
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--espresso);
+  font: 650 var(--text-sm) / 1.4 var(--font-body);
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.work-chip[aria-pressed="true"] {
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--paper);
+}
+
+@media (hover: hover) {
+  .work-chip[aria-pressed="false"]:hover {
+    background: var(--paper);
+  }
+}
+
+/* "See an example" on the package cards, above the card's button */
+.package-actions {
+  display: grid;
+  justify-items: start;
+  align-self: end;
+  gap: var(--space-1);
+  width: 100%;
+  margin-top: auto;
+}
+
+.package .package-actions .button {
+  width: 100%;
+}
+
+.card-dark .example-link {
+  color: var(--paper);
+}
+
+.software-note + .example-link {
+  margin-bottom: var(--space-4);
+}
+
+.care-plans + .example-link {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 47.99rem) {
+  .work-group-head .button,
+  .personal .package-actions .button {
+    width: 100%;
+  }
+}
+
 .work-list {
   display: grid;
   gap: var(--space-6) var(--space-5);
@@ -14,12 +134,12 @@
   display: grid;
   place-items: end center;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   margin-bottom: var(--space-4);
   padding: var(--space-6) var(--space-5) 0;
   border: 0;
   border-radius: var(--radius-lg);
-  background: var(--tint);
+  background: var(--paper);
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -28,16 +148,19 @@
   border-radius: var(--radius-lg);
 }
 
-.work-label {
+.work-tag {
   margin: 0 0 var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--bronze);
 }
 
-.work-item h3 {
-  margin-bottom: var(--space-1);
+.work-item h4 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-head);
   font-size: var(--h3);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .work-line {
@@ -205,6 +328,20 @@ html.lightbox-open {
 .lightbox-text .button-row {
   gap: var(--space-3) var(--space-5);
   margin-top: var(--space-4);
+}
+
+.step-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;            /* 44px */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--espresso);
+  font: 650 1rem / 1.4 var(--font-body);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
 }
 
 .lightbox-steps {

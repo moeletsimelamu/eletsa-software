@@ -15,7 +15,7 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 | `css/work.css` | Styles for the Work section. Only fetched when there is work to show. |
 | `js/site.js` | The phone menu, the sections that open and close, the package row on phones, the "Message me" bar, and the buttons that fill in the form. The site works without it. |
 | `js/motion.js` | The movement: the hero blocks, text fading in, the timeline, the ring around the mouse. Delete its `<script>` line on the three pages and everything simply stands still. |
-| `js/work.js` | The list of finished work. Empty for now, so nothing shows (see "Adding finished work"). |
+| `js/work.js` | The list of finished client work. Empty for now, so nothing shows (see "Adding finished work"). |
 | `js/work-gallery.js` | Draws the Work section and its large view. You should not need to open it. |
 | `js/contact.js` | The enquiry form and the WhatsApp button. **Your Web3Forms key and WhatsApp number go at the top of this file** (see "The enquiry form and WhatsApp"). |
 | `assets/fonts/` | Fraunces, Figtree and Geist Mono, with their licences. They are free to use (SIL Open Font License). Keep the licence files with the fonts. |
@@ -111,15 +111,21 @@ How the form behaves: visitors must fill in their name, email and message (the "
 
 ## Adding finished work
 
-The site has a Work section that stays completely hidden until you add the first project: no heading, no menu link, no gap. For each project you need:
+The site has a Work section that stays completely hidden until you add the first project: no heading, no menu link, no gap. It is for **real client work only**.
 
-- a title and one line that says what it is,
-- a label, exactly `Built for a client` or `My own demonstration project`. An entry with any other label does not show, so visitors always know which it is,
-- a picture (about 1600 × 1000 pixels for a laptop view, or about 800 × 1700 for a phone view) and one sentence describing it for people who cannot see it,
-- if you like: a silent screen recording (.mp4, 5 to 15 seconds, under about 3 MB) and the address of the live site,
-- for client work, the client's written permission.
+1. Get the client's agreement **in writing** to be shown.
+2. Put the picture in `assets/work/`: about 1600 × 1000 pixels for a laptop view, or about 800 × 1700 for a phone view. If you like, add a silent screen recording too (.mp4, 5 to 15 seconds, under about 3 MB).
+3. Open `js/work.js`. The top of the file explains every field. Add the project between `[` and `]`:
+   - `package` is what the client really bought: `"launch"`, `"business"`, `"signature"`, `"personal"`, `"software"` or `"care"`. It decides which group the project goes in.
+   - `clientAgreed: true` says you have the client's agreement. Without it the project never shows.
+   - `title`, `line` (one line that says what it is), `image`, `width`, `height` and `alt` (one sentence describing the picture for people who cannot see it).
+   - `frame` is `"laptop"` or `"phone"`. `video` and `link` are optional.
+4. If you used `link`, add the address to `ALLOWED_SCRIPT_LINKS` in `scripts/check-prices.mjs`.
+5. Run the check and open the page.
 
-Put the files in `assets/work/` and follow the steps at the top of `js/work.js`. The section appears between "Custom software" and "Website care", with a "Work" link in the menu. People who have asked their device for less movement see the picture instead of the video.
+If a project does not appear, a field is missing or misspelled. Press F12 in Chrome and look under "Console": it names the project that was left out.
+
+What visitors then see: the section sits between "Website care" and "Add-ons", with the projects grouped by package, a "Work" link in the menu and a small "See an example" link on each package that has one. When there is more than one group, buttons at the top show one package at a time. Every project carries the tag "Built for a client". The prices in the section are read from the package cards on the page, so you never type them twice. Custom software and Care have several prices, so those groups show the lowest one as "from".
 
 ---
 
@@ -253,7 +259,7 @@ Your answers to the earlier questions, kept here so nobody has to ask again. Fro
 13. **Voice:** the site speaks in the first person ("I", "me", "my"), because you run Eletsa Software on your own. The rate card PDF still says "we"; update it when you next revise it.
 14. **Eletsa Personal:** R1,950 with the tag "Launch price · first three clients".
 15. **Privacy notice:** version 2, 14 December 2026.
-16. **Work section:** built, and hidden until you add a real project. Each one carries the label "Built for a client" or "My own demonstration project".
+16. **Work section:** real client work only, grouped by package, and only with the client's agreement. No demonstrations and no projects of your own. Hidden until you add the first one.
 17. **Movement:** the page moves gently, and people who switch off animation on their device get short fades only. Prices never animate.
 
 ## Questions for the owner
@@ -264,4 +270,4 @@ These would help visitors decide, but the answers are not in this folder, so the
 2. **Experience:** is there a true sentence you want to add about your background or training?
 3. **Reply time:** how quickly will you answer a new enquiry, if you want to promise it?
 4. **Service area:** do you work with clients anywhere in South Africa, or only some places? Outside it too?
-5. **First project for the Work section:** which one, what is its live address, and does the client agree in writing to being shown?
+5. **First project for the Work section:** which one, which package was it built as, what is its live address, and does the client agree in writing to being shown?

@@ -94,6 +94,25 @@
     var contact = document.querySelector(".contact");
     var contactBelow = contact && contact.getBoundingClientRect().top > window.innerHeight;
 
+    reveal(list);
+
+    // js/work-gallery.js adds the Work section when there is work to show
+    window.addEventListener("eletsa:work", function () {
+      reveal(Array.prototype.filter.call(document.querySelectorAll(".work h2, .work-item"), function (element) {
+        return element.getBoundingClientRect().top > window.innerHeight;
+      }));
+    });
+
+    // The closing band eases in as one piece
+    if (contactBelow) {
+      contact.classList.add("is-waiting");
+      onceSeen([contact], function () {
+        contact.classList.remove("is-waiting");
+      }, "0px 0px -12% 0px");
+    }
+  }
+
+  function reveal(list) {
     list.forEach(function (element) {
       element.classList.add("reveal");
     });
@@ -110,14 +129,6 @@
         element.style.removeProperty("--wait");
       }, 1200);
     });
-
-    // The closing band eases in as one piece
-    if (contactBelow) {
-      contact.classList.add("is-waiting");
-      onceSeen([contact], function () {
-        contact.classList.remove("is-waiting");
-      }, "0px 0px -12% 0px");
-    }
   }
 
 
@@ -151,7 +162,7 @@
       return;
     }
     // js/work-gallery.js adds a "Work" link when there is work to show
-    window.addEventListener("eletsa:menu", function () {
+    window.addEventListener("eletsa:work", function () {
       findLinks();
       move();
     });
