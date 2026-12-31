@@ -36,6 +36,9 @@ var WHATSAPP_NUMBER = "";
    4. A thank-you message, or an error message with the email and
       Instagram links, appears under the button. Screen readers read it
       out. After a successful send the form is cleared.
+
+   Package, add-ons and timing are optional extra questions. They show
+   only for the answers to "What do you need?" that they belong to.
    --------------------------------------------------------------------- */
 
 var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
@@ -92,6 +95,8 @@ function setUpEnquiryForm() {
   var button = form.querySelector('button[type="submit"]');
   var buttonText = button.textContent;
 
+  setUpExtraQuestions(form);
+
   // The required fields, and what to say when one is not right
   var checks = [
     { field: form.elements.name, empty: "Please enter your name." },
@@ -139,6 +144,8 @@ function setUpEnquiryForm() {
     status.textContent = "";
     status.className = "form-status form-status-" + kind;
     status.appendChild(template.content.cloneNode(true));
+    // Does nothing when the message can already be seen
+    status.scrollIntoView({ block: "nearest" });
   }
 
   form.addEventListener("submit", function (event) {
@@ -162,7 +169,7 @@ function setUpEnquiryForm() {
     button.disabled = true;
     button.innerHTML = 'Sending <span class="sending-blocks" aria-hidden="true"><i></i><i></i><i></i></span>';
 
-    var data = Object.fromEntries(new FormData(form));
+    var data = collectAnswers(form);
 
     fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
@@ -184,6 +191,8 @@ function setUpEnquiryForm() {
       .then(function (sent) {
         if (sent) {
           form.reset();
+          // Puts the extra questions away again
+          form.elements.need.dispatchEvent(new Event("change"));
           button.textContent = "Sent";
           setTimeout(readyAgain, 4000);
           showStatus("enquiry-sent", "success");
@@ -202,4 +211,69 @@ function setUpEnquiryForm() {
         }
       });
   });
+}
+
+
+/* The optional questions about package, add-ons and timing. Each one
+   lists the answers it belongs to in data-for, in index.html. */
+function setUpExtraQuestions(form) {
+  var need = form.elements.need;
+  var extras = form.querySelectorAll("[data-for]");
+
+  addAddonChoices(form.querySelector(".addon-choices-list"));
+
+  function update() {
+    var anyShown = false;
+
+    extras.forEach(function (extra) {
+      var show = extra.dataset.for.split("|").indexOf(need.value) !== -1;
+      extra.hidden = !show;
+      // A control that is switched off is never sent
+      (extra.querySelector("select") || extra).disabled = !show;
+      anyShown = anyShown || show;
+    });
+
+    // Keeps the Send button in view while the form is longer
+    form.classList.toggle("is-longer", anyShown);
+  }
+
+  need.addEventListener("change", update);
+  update();
+}
+
+/* One tick box for each add-on. The names are read from the "Add what you
+   need" section of the page, without the small note and the price. */
+function addAddonChoices(list) {
+  document.querySelectorAll("#add-ons .addon-name").forEach(function (item) {
+    var name = item.firstChild.textContent.trim();
+    var label = document.createElement("label");
+    var box = document.createElement("input");
+
+    box.type = "checkbox";
+    box.name = "Add-ons";
+    box.value = name;
+
+    label.className = "addon-choice";
+    label.appendChild(box);
+    label.appendChild(document.createTextNode(name));
+    list.appendChild(label);
+  });
+}
+
+/* Everything the form sends. The ticked add-ons become one line, such as
+   "Extra page, Business email". An extra question that was left empty is
+   left out, so the enquiry email has no blank lines. */
+function collectAnswers(form) {
+  var answers = new FormData(form);
+  var data = Object.fromEntries(answers);
+
+  if (answers.has("Add-ons")) {
+    data["Add-ons"] = answers.getAll("Add-ons").join(", ");
+  }
+  ["Package", "Timing"].forEach(function (name) {
+    if (data[name] === "") {
+      delete data[name];
+    }
+  });
+  return data;
 }

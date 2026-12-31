@@ -283,14 +283,17 @@
      Each button is a link such as
        <a href="?topic=business#contact" data-need="Website"
           data-line="I'm interested in the Business website package.">
-     data-need must match one of the choices in "What do you need?". */
+     data-need must match one of the choices in "What do you need?".
+     The "Start with..." buttons also have data-package, which must match
+     one of the choices in "Which package are you considering?". */
 
   function setUpTopicButtons() {
     var contact = document.getElementById("contact");
     var need = document.getElementById("enquiry-need");
+    var packages = document.getElementById("enquiry-package");
     var message = document.getElementById("enquiry-message");
     var lastLine = "";
-    if (!contact || !need || !message) {
+    if (!contact || !need || !packages || !message) {
       return;
     }
 
@@ -299,6 +302,11 @@
       var text = message.value;
 
       need.value = link.dataset.need;
+      if (link.dataset.package) {
+        packages.value = link.dataset.package;
+      }
+      // Tells js/contact.js to show the questions that go with this choice
+      need.dispatchEvent(new Event("change"));
 
       // Swap the sentence from an earlier button for the new one, but
       // never touch anything the visitor has typed
@@ -309,6 +317,22 @@
       }
       lastLine = line;
     }
+
+    // Someone came from "Start with Business" and then picked another
+    // package: the first line follows, but only if it is still exactly as
+    // the button wrote it
+    packages.addEventListener("change", function () {
+      var link = document.querySelector('a[data-package="' + packages.value + '"]');
+      var lines = message.value.split("\n");
+      var fromPackageButton = Array.from(document.querySelectorAll("a[data-package]")).some(function (other) {
+        return other.dataset.line === lastLine;
+      });
+
+      if (link && fromPackageButton && lines[0] === lastLine) {
+        lines[0] = lastLine = link.dataset.line;
+        message.value = lines.join("\n");
+      }
+    });
 
     document.addEventListener("click", function (event) {
       var link = event.target.closest("a[data-line]");
@@ -323,10 +347,13 @@
       history.pushState(null, "", link.getAttribute("href"));
       contact.scrollIntoView();
 
-      // With a mouse, the typing cursor is put in the message. On a phone
-      // that would open the keyboard unasked, so only the section is
-      // marked as the current place.
-      if (window.matchMedia("(pointer: fine)").matches) {
+      // With a mouse, the typing cursor is put in the message, or in the
+      // first field for a website, because the message is then further down
+      // the page. On a phone that would open the keyboard unasked, so only
+      // the section is marked as the current place.
+      if (window.matchMedia("(pointer: fine)").matches && need.value === "Website") {
+        document.getElementById("enquiry-name").focus({ preventScroll: true });
+      } else if (window.matchMedia("(pointer: fine)").matches) {
         message.focus({ preventScroll: true });
         message.setSelectionRange(message.value.length, message.value.length);
       } else {

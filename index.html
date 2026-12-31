@@ -218,7 +218,7 @@
             </ul>
               </div>
             </details>
-            <a class="button button-outline" href="?topic=launch#contact" data-need="Website" data-line="I'm interested in the Launch website package.">Start with Launch</a>
+            <a class="button button-outline" href="?topic=launch#contact" data-need="Website" data-package="Launch" data-line="I'm interested in the Launch website package.">Start with Launch</a>
           </li>
 
           <!-- Business (the label is from the rate card) -->
@@ -247,7 +247,7 @@
             </ul>
               </div>
             </details>
-            <a class="button" href="?topic=business#contact" data-need="Website" data-line="I'm interested in the Business website package.">Start with Business</a>
+            <a class="button" href="?topic=business#contact" data-need="Website" data-package="Business" data-line="I'm interested in the Business website package.">Start with Business</a>
           </li>
 
           <!-- Signature -->
@@ -276,7 +276,7 @@
             </ul>
               </div>
             </details>
-            <a class="button button-outline" href="?topic=signature#contact" data-need="Website" data-line="I'm interested in the Signature website package.">Start with Signature</a>
+            <a class="button button-outline" href="?topic=signature#contact" data-need="Website" data-package="Signature" data-line="I'm interested in the Signature website package.">Start with Signature</a>
           </li>
         </ul>
 
@@ -296,7 +296,7 @@
             <p class="personal-text">One-page portfolio website for students, graduates, job seekers and freelancers: introduction and profile, CV and downloadable CV, skills, education, projects and achievements, professional links, contact section, mobile-responsive design and basic SEO. About 1 week, 1 revision round, 30-day defect support. Extras are quoted separately.</p>
               </div>
             </details>
-            <a class="button button-outline" href="?topic=personal#contact" data-need="Website" data-line="I'm interested in an Eletsa Personal portfolio website.">Start with Eletsa Personal</a>
+            <a class="button button-outline" href="?topic=personal#contact" data-need="Website" data-package="Eletsa Personal" data-line="I'm interested in an Eletsa Personal portfolio website.">Start with Eletsa Personal</a>
           </div>
 
           <!-- Founding client offer, worded exactly as on the rate card.
@@ -755,6 +755,44 @@
               <option>Custom software or tool</option>
               <option>Care for an existing site</option>
               <option>Not sure yet</option>
+            </select>
+            </div>
+          </div>
+
+          <!-- The next three questions are optional. data-for says which
+               answers to "What do you need?" they belong to (separated by
+               a | sign). js/contact.js shows them for those answers only.
+               While hidden they are switched off, so they are not sent.
+               Each "name" is the label you see in the enquiry email. -->
+          <div class="field" data-for="Website" hidden>
+            <label for="enquiry-package">Which package are you considering? <span class="optional">(optional)</span></label>
+            <div class="control">
+            <select id="enquiry-package" name="Package" autocomplete="off" disabled>
+              <option value="">Choose one</option>
+              <option>Launch</option>
+              <option>Business</option>
+              <option>Signature</option>
+              <option>Eletsa Personal</option>
+              <option>Not sure yet</option>
+            </select>
+            </div>
+          </div>
+
+          <!-- js/contact.js fills this with one tick box for each name in
+               the "Add what you need" section, so change the names there. -->
+          <fieldset class="addon-choices" data-for="Website" hidden disabled>
+            <legend>Add-ons you may want <span class="optional">(optional)</span></legend>
+            <div class="addon-choices-list"></div>
+          </fieldset>
+
+          <div class="field" data-for="Website|Custom software or tool" hidden>
+            <label for="enquiry-timing">When would you like it done? <span class="optional">(optional)</span></label>
+            <div class="control">
+            <select id="enquiry-timing" name="Timing" autocomplete="off" disabled>
+              <option value="">Choose one</option>
+              <option>As soon as possible</option>
+              <option>In 1 to 2 months</option>
+              <option>Just exploring</option>
             </select>
             </div>
           </div>
