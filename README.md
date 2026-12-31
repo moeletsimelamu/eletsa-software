@@ -103,7 +103,12 @@ After you add the key, publish the site, then send yourself one test enquiry fro
 
 How the form behaves: visitors must fill in their name, email and message (the "What do you need?" choice is optional). If something is missing, a message appears under that field. The page does not reload when they send. They see a thank-you message, or, if sending fails, a message with your email and Instagram so they can reach you another way. The privacy notice (section 11) tells them Web3Forms handles the form.
 
-**Buttons that fill in the form:** every "Start with…" and "Ask about…" button goes to the form, picks the right choice under "What do you need?" and writes a first line in the message, which the visitor can change. The words come from the button itself in `index.html`: `data-need` is the choice (it must match one of the form's options exactly) and `data-line` is the first line. You can also share an address such as `https://eletsasoftware.co.za/?topic=business#contact`, which does the same.
+**The three extra questions:** package, add-ons and timing are optional. Package and add-ons show when "What do you need?" is Website. Timing shows for Website and for Custom software or tool. Questions that are hidden or left empty are not sent. In the enquiry email the answers are labelled Package, Add-ons and Timing, with the add-ons on one line.
+
+- The add-on names are read from the "Add what you need" section of the page. Change a name there and the form follows.
+- The package names are typed in the form in `index.html`. If you rename a package, change it there and in the `data-package` of its "Start with…" button.
+
+**Buttons that fill in the form:** every "Start with…" and "Ask about…" button goes to the form, picks the right choice under "What do you need?" and writes a first line in the message, which the visitor can change. The words come from the button itself in `index.html`: `data-need` is the choice (it must match one of the form's options exactly) and `data-line` is the first line. The "Start with…" buttons also have `data-package`, which picks the package. You can also share an address such as `https://eletsasoftware.co.za/?topic=business#contact`, which does the same.
 
 **Spam:** the form includes the hidden "botcheck" box that Web3Forms describes. Web3Forms now calls that method outdated and recommends a captcha instead. If spam becomes a problem, that is the next step.
 
