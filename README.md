@@ -9,7 +9,7 @@ This folder is the whole website for Eletsa Software. It is a "static" site: pla
 | File or folder | What it is |
 | --- | --- |
 | `index.html` | The home page: packages, software, care, add-ons, how a project runs, questions, about and contact. |
-| `privacy.html` | Your privacy notice. It started as `reference/privacy-notice.md`; version 2 is in the first person and adds a section about the enquiry form. |
+| `privacy.html` | Your privacy notice. It started as `reference/privacy-notice.md`; version 2 is in the first person and adds a section about the enquiry form, and version 3 lists the form's optional questions there. |
 | `404.html` | The "page not found" page that hosts show when someone types a wrong address. |
 | `css/styles.css` | All the styling. Colours, fonts and spacing are at the top, then one labelled block per section. |
 | `css/work.css` | Styles for the Work section. Only fetched when there is work to show. |
@@ -263,7 +263,7 @@ Your answers to the earlier questions, kept here so nobody has to ask again. Fro
 12. **Enquiry form:** yes, through Web3Forms (free plan), with the privacy notice explaining it. No other outside service.
 13. **Voice:** the site speaks in the first person ("I", "me", "my"), because you run Eletsa Software on your own. The rate card PDF still says "we"; update it when you next revise it.
 14. **Eletsa Personal:** R1,950 with the tag "Launch price · first three clients".
-15. **Privacy notice:** version 2, 14 December 2026.
+15. **Privacy notice:** version 3, 31 December 2026.
 16. **Work section:** real client work only, grouped by package, and only with the client's agreement. No demonstrations and no projects of your own. Hidden until you add the first one.
 17. **Movement:** the page moves gently, and people who switch off animation on their device get short fades only. Prices never animate.
 
